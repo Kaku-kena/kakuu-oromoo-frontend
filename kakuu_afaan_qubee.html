@@ -149,24 +149,25 @@
             <div class="video-inner">
               <div class="play-btn">▶</div>
               <div class="video-title" id="vid-title">Qubee Afaan Oromoo — Viidiyoo Barnoota</div>
-              <div class="video-dur">⏱ Daqiiqaa 18:00</div>
+              <div class="video-dur" id="vid-dur">⏱ Daqiiqaa 18:00</div>
             </div>
           </div>
-          <div class="card lesson-body">
-            <h2 id="lb-h1">Qubeen Maali?</h2>
-            <p id="lb-p1">Qubeen sirna barreeffama Afaan Oromoo ti. Qubee Laatinii irratti hundaa'a, bara 1991 irraa kaasee akka sirnaan barreeffama Afaan Oromootiif fayyadamu godhame. Har'a mana barumsaa, miidiyaa fi kitaabota keessatti hojii irra oola.</p>
+          <!-- Lesson 1: Qubee -->
+          <div class="card lesson-body lesson-pane" data-lesson="0">
+            <h2 data-h="0">Qubeen Maali?</h2>
+            <p>Qubeen sirna barreeffama Afaan Oromoo ti. Qubee Laatinii irratti hundaa'a, bara 1991 irraa kaasee akka sirnaan barreeffama Afaan Oromootiif fayyadamu godhame. Har'a mana barumsaa, miidiyaa fi kitaabota keessatti hojii irra oola.</p>
             <div class="example-box">
               <div class="ex-label">🔤 Qubee / The Alphabet</div>
               <p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
             </div>
-            <h2 id="lb-h2">Dubbachiiftuu (Vowels)</h2>
-            <p id="lb-p2">Afaan Oromoo dubbachiiftuu shan qaba: <span class="key-word">a</span> <span class="key-word">e</span> <span class="key-word">i</span> <span class="key-word">o</span> <span class="key-word">u</span>. Dubbachiiftuun gabaabaa qubee tokkoon, dheeraan immoo qubee lamaan barreeffama — hiikni jechaa ni jijjiirama!</p>
+            <h2 data-h="1">Dubbachiiftuu (Vowels)</h2>
+            <p>Afaan Oromoo dubbachiiftuu shan qaba: <span class="key-word">a</span> <span class="key-word">e</span> <span class="key-word">i</span> <span class="key-word">o</span> <span class="key-word">u</span>. Dubbachiiftuun gabaabaa qubee tokkoon, dheeraan immoo qubee lamaan barreeffama — hiikni jechaa ni jijjiirama!</p>
             <div class="example-box">
               <div class="ex-label">✏️ Fakkeenya / Example</div>
               <p><strong>lafa</strong> (land) — <strong>laafaa</strong> (soft)</p>
             </div>
-            <h2 id="lb-h3">Qubee Dachaa (Double Letters)</h2>
-            <p id="lb-p3">Sagaleewwan tokko tokko qubee lamaan barreeffamu. Kunniin qubee dachaa jedhamu:</p>
+            <h2 data-h="2">Qubee Dachaa (Double Letters)</h2>
+            <p>Sagaleewwan tokko tokko qubee lamaan barreeffamu. Kunniin qubee dachaa jedhamu:</p>
             <ul>
               <li><span class="key-word">ch</span> — <em>chaappaa</em></li>
               <li><span class="key-word">dh</span> — <em>dhugaa</em></li>
@@ -175,8 +176,44 @@
               <li><span class="key-word">sh</span> — <em>shan</em></li>
             </ul>
             <p>Dubbifamaan cimaan (jabaatee dubbatamu) immoo qubee lama irra deebi'uun barreeffama: <strong>bara</strong> (year) — <strong>barra</strong> (this year).</p>
-            <h2 id="lb-h4">Hudhaa (')</h2>
-            <p id="lb-p4">Hudhaan (') sagalee qabsiisaa bakka bu'a — afaan keessatti sagaleen yeroo gabaabaaf dhaabbata. Fakkeenya: <strong>bu'aa</strong>, <strong>ga'aa</strong>, <strong>re'ee</strong>.</p>
+            <h2 data-h="3">Hudhaa (')</h2>
+            <p>Hudhaan (') sagalee qabsiisaa bakka bu'a — afaan keessatti sagaleen yeroo gabaabaaf dhaabbata. Fakkeenya: <strong>bu'aa</strong>, <strong>ga'aa</strong>, <strong>re'ee</strong>.</p>
+          </div>
+          <!-- Lesson 2: Jechoota fi Hiika -->
+          <div class="card lesson-body lesson-pane" data-lesson="1" style="display:none">
+            <h2 data-h="0">Jechi Maali?</h2>
+            <p>Jechi qubee walitti qabamee hiika qabu dha. Barnoota darbe keessatti akka dheerinni dubbachiiftuu fi dachaan dubbifamaa hiika jechaa jijjiiru argite. Har'a immoo jechoota hiikaan walitti dhiyaatan, faallaa ta'an, fi hundee tokko irraa ijaaraman ni baranna.</p>
+            <h2 data-h="1">Jechoota Hiika Walfakkaataa (Synonyms)</h2>
+            <p>Jechoonni tokko tokko barreeffamni isaanii adda ta'us hiika walfakkaataa qabu:</p>
+            <ul>
+              <li><span class="key-word">bareedaa</span> = <span class="key-word">miidhagaa</span> — beautiful</li>
+              <li><span class="key-word">dubbachuu</span> = <span class="key-word">haasa'uu</span> — to speak</li>
+              <li><span class="key-word">baay'ee</span> = <span class="key-word">hedduu</span> — many / very</li>
+            </ul>
+            <h2 data-h="2">Jechoota Faallaa (Opposites)</h2>
+            <p>Jechoonni faallaa hiika walii mormu qabu:</p>
+            <div class="example-box">
+              <div class="ex-label">↔️ Faallaa / Opposites</div>
+              <p>
+                <strong>guddaa</strong> ↔ <strong>xiqqaa</strong> — big ↔ small<br/>
+                <strong>dheeraa</strong> ↔ <strong>gabaabaa</strong> — long ↔ short<br/>
+                <strong>gaarii</strong> ↔ <strong>hamaa</strong> — good ↔ bad<br/>
+                <strong>dhufuu</strong> ↔ <strong>deemuu</strong> — to come ↔ to go
+              </p>
+            </div>
+            <h2 data-h="3">Hundee Jechaa (Word Roots)</h2>
+            <p>Jechoonni baay'een hundee tokko irraa dhaabbatu. Hundee <span class="key-word">bar-</span> (baruu) irraa jechoota hedduu ijaaruu dandeenya:</p>
+            <ul>
+              <li><strong>barachuu</strong> — to learn</li>
+              <li><strong>barataa</strong> — student</li>
+              <li><strong>barsiisaa</strong> — teacher (nama barsiisu)</li>
+              <li><strong>barnoota</strong> — lesson, education</li>
+              <li><strong>mana barumsaa</strong> — school</li>
+            </ul>
+            <div class="example-box">
+              <div class="ex-label">✏️ Shaakala / Practice</div>
+              <p><strong>Barataan</strong> <strong>barsiisaa</strong> isaa irraa <strong>barnoota</strong> haaraa <strong>baratee</strong>.</p>
+            </div>
           </div>
           <div class="lesson-nav">
             <button class="btn-back" onclick="window.location.href='kakuu_dashboard.html'">← Dashboard</button>
@@ -190,8 +227,8 @@
       <div>
         <div class="lesson-list-card">
           <div class="card-title" id="ll-title">📚 Ramaddiiwan Kutaa Kanaa</div>
-          <div class="ll-item active"><div class="ll-num">01</div><div class="ll-name" id="ll1">Qubee Afaan Oromoo</div><div class="ll-done">▶</div></div>
-          <div class="ll-item"><div class="ll-num">02</div><div class="ll-name" id="ll2">Jechoota fi Hiika Isaanii</div><div class="ll-done">🔒</div></div>
+          <div class="ll-item active" data-go="0"><div class="ll-num">01</div><div class="ll-name" id="ll1">Qubee Afaan Oromoo</div><div class="ll-done">▶</div></div>
+          <div class="ll-item" data-go="1"><div class="ll-num">02</div><div class="ll-name" id="ll2">Jechoota fi Hiika Isaanii</div><div class="ll-done">▶</div></div>
           <div class="ll-item"><div class="ll-num">03</div><div class="ll-name" id="ll3">Seerluga: Maqaa fi Gochima</div><div class="ll-done">🔒</div></div>
           <div class="ll-item"><div class="ll-num">04</div><div class="ll-name" id="ll4">Barreeffama Keeyyataa</div><div class="ll-done">🔒</div></div>
         </div>
@@ -213,92 +250,141 @@
 <script>
 const T={
   om:{
-    topbar:'📝 Afaan fi Barreeffama', bc_subject:'Afaan fi Barreeffama', bc_lesson:'Qubee Afaan Oromoo',
-    main_title:'Qubee Afaan Oromoo',
-    main_desc:'Qubee — sirna barreeffama Afaan Oromoo baradi: dubbachiiftuu, dubbifamaa, qubee dachaa fi hudhaa!',
-    tag1:'⏱ Daqiiqaa 35', tag2:'📊 Sadarkaa Jalqabaa', tag3:'📝 Afaan fi Barreeffama',
-    vid:'Qubee Afaan Oromoo — Viidiyoo Barnoota',
-    lb_h1:'Qubeen Maali?', lb_h2:'Dubbachiiftuu', lb_h3:'Qubee Dachaa', lb_h4:'Hudhaa (\')',
+    topbar:'📝 Afaan fi Barreeffama', bc_subject:'Afaan fi Barreeffama', tag3:'📝 Afaan fi Barreeffama',
     btn_quiz:'🧠 Quiz Jalqabi →', ll_title:'📚 Ramaddiiwan Kutaa Kanaa',
     ll1:'Qubee Afaan Oromoo', ll2:'Jechoota fi Hiika Isaanii', ll3:'Seerluga: Maqaa fi Gochima', ll4:'Barreeffama Keeyyataa',
-    qc_title:'🧠 Quiz Qophaa\'eera!', qc_sub:'Qubee baratte — beekumsa kee mirkaneessi!', qc_btn:'Quiz Jalqabi →',
+    qc_title:'🧠 Quiz Qophaa\'eera!', qc_btn:'Quiz Jalqabi →',
     prog_title:'📊 Guddinni Kee', prog_sub:'Afaan fi Barreeffama', prog_pct:'72% — Ramaddii 30/42',
     q_next:'Itti Aanee →', q_finish:'Xumuri ✅',
     fb_correct:'✅ Sirrii dha! 🎉', fb_wrong:'❌ Dogoggoraa! Deebiin sirrii: ',
     result_excellent:'Baay\'ee Gaarii! 🏆', result_good:'Gaarii! 👍', result_try:'Yaali Irra Deebi\'i 💪',
-    btn_retry:'🔄 Irra Deebi\'i', btn_dashboard:'🏠 Dashboard',
-    questions:[
-      {text:'Qubeen Afaan Oromoo bara meeqa irraa kaasee sirnaan hojii irra oole?', opts:['1974','1991','2000','2016'], ans:1, exp:'Qubeen bara 1991 irraa kaasee sirnaan hojii irra oole.'},
-      {text:'Afaan Oromoo dubbachiiftuu meeqa qaba?', opts:['Sadii','Afur','Shan','Torba'], ans:2, exp:'Dubbachiiftuun shan: a, e, i, o, u.'},
-      {text:'Kanneen armaan gadii keessaa qubee dachaa kan ta\'e kami?', opts:['dh','bb','aa','q'], ans:0, exp:'"dh" qubee dachaa ti — qubee lamaan sagalee tokko barreessa.'},
-      {text:'Dubbachiiftuun dheeraan akkamitti barreeffama?', opts:['Qubee guddaan','Qubee lama irra deebi\'uun','Hudhaa dabaluun','Hin barreeffamu'], ans:1, exp:'Dubbachiiftuun dheeraan qubee lamaan barreeffama: lafa → laafaa.'},
-      {text:'Jecha kam keessatti hudhaan (\') argama?', opts:['bara','dhugaa','bu\'aa','shan'], ans:2, exp:'"bu\'aa" hudhaa qaba.'}
+    btn_retry:'🔄 Irra Deebi\'i', btn_dashboard:'🏠 Dashboard', btn_next_lesson:'📖 Ramaddii Itti Aanu →',
+    lessons:[
+      {
+        bc_lesson:'Qubee Afaan Oromoo', main_title:'Qubee Afaan Oromoo',
+        main_desc:'Qubee — sirna barreeffama Afaan Oromoo baradi: dubbachiiftuu, dubbifamaa, qubee dachaa fi hudhaa!',
+        tag1:'⏱ Daqiiqaa 35', tag2:'📊 Sadarkaa Jalqabaa', vid:'Qubee Afaan Oromoo — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 18:00',
+        heads:['Qubeen Maali?','Dubbachiiftuu','Qubee Dachaa','Hudhaa (\')'],
+        qc_sub:'Qubee baratte — beekumsa kee mirkaneessi!',
+        questions:[
+          {text:'Qubeen Afaan Oromoo bara meeqa irraa kaasee sirnaan hojii irra oole?', opts:['1974','1991','2000','2016'], ans:1, exp:'Qubeen bara 1991 irraa kaasee sirnaan hojii irra oole.'},
+          {text:'Afaan Oromoo dubbachiiftuu meeqa qaba?', opts:['Sadii','Afur','Shan','Torba'], ans:2, exp:'Dubbachiiftuun shan: a, e, i, o, u.'},
+          {text:'Kanneen armaan gadii keessaa qubee dachaa kan ta\'e kami?', opts:['dh','bb','aa','q'], ans:0, exp:'"dh" qubee dachaa ti — qubee lamaan sagalee tokko barreessa.'},
+          {text:'Dubbachiiftuun dheeraan akkamitti barreeffama?', opts:['Qubee guddaan','Qubee lama irra deebi\'uun','Hudhaa dabaluun','Hin barreeffamu'], ans:1, exp:'Dubbachiiftuun dheeraan qubee lamaan barreeffama: lafa → laafaa.'},
+          {text:'Jecha kam keessatti hudhaan (\') argama?', opts:['bara','dhugaa','bu\'aa','shan'], ans:2, exp:'"bu\'aa" hudhaa qaba.'}
+        ]
+      },
+      {
+        bc_lesson:'Jechoota fi Hiika Isaanii', main_title:'Jechoota fi Hiika Isaanii',
+        main_desc:'Jechoota hiika walfakkaataa qaban, jechoota faallaa fi hundee jechaa baradi!',
+        tag1:'⏱ Daqiiqaa 30', tag2:'📊 Sadarkaa Jalqabaa', vid:'Jechoota fi Hiika — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 15:00',
+        heads:['Jechi Maali?','Jechoota Hiika Walfakkaataa','Jechoota Faallaa','Hundee Jechaa'],
+        qc_sub:'Jechoota baratte — beekumsa kee mirkaneessi!',
+        questions:[
+          {text:'Faallaan jecha "guddaa" maali?', opts:['dheeraa','xiqqaa','gaarii','baay\'ee'], ans:1, exp:'guddaa ↔ xiqqaa (big ↔ small).'},
+          {text:'Jechi "bareedaa" waliin hiika walfakkaataa qabu kami?', opts:['hamaa','gabaabaa','miidhagaa','deemuu'], ans:2, exp:'bareedaa = miidhagaa (beautiful).'},
+          {text:'Faallaan "dhufuu" maali?', opts:['deemuu','dubbachuu','barachuu','haasa\'uu'], ans:0, exp:'dhufuu ↔ deemuu (to come ↔ to go).'},
+          {text:'"Barsiisaa" jechuun eenyu?', opts:['Nama barachaa jiru','Nama barsiisu','Mana barumsaa','Kitaaba'], ans:1, exp:'Barsiisaan nama barsiisu (teacher) dha.'},
+          {text:'Jechoonni "barataa", "barsiisaa" fi "barnoota" hundee kam irraa dhufan?', opts:['bar-','bara-','bare-','ba-'], ans:0, exp:'Hundee "bar-" (baruu) irraa dhufan.'}
+        ]
+      }
     ]
   },
   en:{
-    topbar:'📝 Language & Writing', bc_subject:'Language & Writing', bc_lesson:'The Qubee Alphabet',
-    main_title:'The Qubee Alphabet',
-    main_desc:'Learn Qubee — the Afaan Oromoo writing system: vowels, consonants, double letters and the hudhaa!',
-    tag1:'⏱ 35 minutes', tag2:'📊 Beginner', tag3:'📝 Language & Writing',
-    vid:'The Qubee Alphabet — Video Lesson',
-    lb_h1:'What is Qubee?', lb_h2:'Vowels', lb_h3:'Double Letters (Qubee Dachaa)', lb_h4:'Hudhaa (\')',
+    topbar:'📝 Language & Writing', bc_subject:'Language & Writing', tag3:'📝 Language & Writing',
     btn_quiz:'🧠 Start Quiz →', ll_title:'📚 Lessons in This Subject',
-    ll1:'The Qubee Alphabet', ll2:'Words & Meanings', ll3:'Grammar: Nouns & Verbs', ll4:'Paragraph Writing',
-    qc_title:'🧠 Quiz Ready!', qc_sub:'You\'ve learned Qubee — test your knowledge!', qc_btn:'Start Quiz →',
+    ll1:'The Qubee Alphabet', ll2:'Words & Their Meanings', ll3:'Grammar: Nouns & Verbs', ll4:'Paragraph Writing',
+    qc_title:'🧠 Quiz Ready!', qc_btn:'Start Quiz →',
     prog_title:'📊 Your Progress', prog_sub:'Language & Writing', prog_pct:'72% — Lesson 30/42',
     q_next:'Next →', q_finish:'Finish ✅',
     fb_correct:'✅ Correct! 🎉', fb_wrong:'❌ Wrong! The correct answer is: ',
     result_excellent:'Excellent! 🏆', result_good:'Good Job! 👍', result_try:'Try Again 💪',
-    btn_retry:'🔄 Try Again', btn_dashboard:'🏠 Dashboard',
-    questions:[
-      {text:'Since what year has Qubee been the official Afaan Oromoo script?', opts:['1974','1991','2000','2016'], ans:1, exp:'Qubee has been officially used since 1991.'},
-      {text:'How many vowels does Afaan Oromoo have?', opts:['Three','Four','Five','Seven'], ans:2, exp:'There are five vowels: a, e, i, o, u.'},
-      {text:'Which of these is a qubee dachaa (double letter)?', opts:['dh','bb','aa','q'], ans:0, exp:'"dh" is a double letter — two letters for one sound.'},
-      {text:'How is a long vowel written?', opts:['With a capital letter','By doubling the letter','By adding a hudhaa','It is not written'], ans:1, exp:'Long vowels are written double: lafa → laafaa.'},
-      {text:'Which word contains a hudhaa (\')?', opts:['bara','dhugaa','bu\'aa','shan'], ans:2, exp:'"bu\'aa" contains a hudhaa.'}
+    btn_retry:'🔄 Try Again', btn_dashboard:'🏠 Dashboard', btn_next_lesson:'📖 Next Lesson →',
+    lessons:[
+      {
+        bc_lesson:'The Qubee Alphabet', main_title:'The Qubee Alphabet',
+        main_desc:'Learn Qubee — the Afaan Oromoo writing system: vowels, consonants, double letters and the hudhaa!',
+        tag1:'⏱ 35 minutes', tag2:'📊 Beginner', vid:'The Qubee Alphabet — Video Lesson', dur:'⏱ 18:00 minutes',
+        heads:['What is Qubee?','Vowels','Double Letters (Qubee Dachaa)','Hudhaa (\')'],
+        qc_sub:'You\'ve learned Qubee — test your knowledge!',
+        questions:[
+          {text:'Since what year has Qubee been the official Afaan Oromoo script?', opts:['1974','1991','2000','2016'], ans:1, exp:'Qubee has been officially used since 1991.'},
+          {text:'How many vowels does Afaan Oromoo have?', opts:['Three','Four','Five','Seven'], ans:2, exp:'There are five vowels: a, e, i, o, u.'},
+          {text:'Which of these is a qubee dachaa (double letter)?', opts:['dh','bb','aa','q'], ans:0, exp:'"dh" is a double letter — two letters for one sound.'},
+          {text:'How is a long vowel written?', opts:['With a capital letter','By doubling the letter','By adding a hudhaa','It is not written'], ans:1, exp:'Long vowels are written double: lafa → laafaa.'},
+          {text:'Which word contains a hudhaa (\')?', opts:['bara','dhugaa','bu\'aa','shan'], ans:2, exp:'"bu\'aa" contains a hudhaa.'}
+        ]
+      },
+      {
+        bc_lesson:'Words & Their Meanings', main_title:'Words & Their Meanings',
+        main_desc:'Learn words with similar meanings, opposites, and word roots!',
+        tag1:'⏱ 30 minutes', tag2:'📊 Beginner', vid:'Words & Meanings — Video Lesson', dur:'⏱ 15:00 minutes',
+        heads:['What is a Word?','Synonyms','Opposites','Word Roots'],
+        qc_sub:'You\'ve learned new words — test your knowledge!',
+        questions:[
+          {text:'What is the opposite of "guddaa" (big)?', opts:['dheeraa','xiqqaa','gaarii','baay\'ee'], ans:1, exp:'guddaa ↔ xiqqaa (big ↔ small).'},
+          {text:'Which word means the same as "bareedaa" (beautiful)?', opts:['hamaa','gabaabaa','miidhagaa','deemuu'], ans:2, exp:'bareedaa = miidhagaa (beautiful).'},
+          {text:'What is the opposite of "dhufuu" (to come)?', opts:['deemuu','dubbachuu','barachuu','haasa\'uu'], ans:0, exp:'dhufuu ↔ deemuu (to come ↔ to go).'},
+          {text:'Who is a "barsiisaa"?', opts:['Someone who is learning','Someone who teaches','A school','A book'], ans:1, exp:'A barsiisaa is a teacher — someone who teaches.'},
+          {text:'Which root do "barataa", "barsiisaa" and "barnoota" share?', opts:['bar-','bara-','bare-','ba-'], ans:0, exp:'They all come from the root "bar-" (to learn).'}
+        ]
+      }
     ]
   }
 };
 let currentLang=localStorage.getItem('kakuu_lang')||'om';
 if(currentLang==='am')currentLang='om';
+let currentLesson=Number(new URLSearchParams(location.search).get('l')||1)-1;
+if(!(currentLesson>=0&&currentLesson<T.om.lessons.length))currentLesson=0;
 let currentQ=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function L(){return T[currentLang].lessons[currentLesson];}
 function setLang(lang){
   currentLang=lang; localStorage.setItem('kakuu_lang',lang);
-  const t=T[lang];
-  document.getElementById('topbar-title').textContent=t.topbar;
-  document.getElementById('bc-subject').textContent=t.bc_subject;
-  document.getElementById('bc-lesson').textContent=t.bc_lesson;
-  document.getElementById('lesson-main-title').textContent=t.main_title;
-  document.getElementById('lesson-main-desc').textContent=t.main_desc;
-  document.getElementById('hero-tag1').textContent=t.tag1;
-  document.getElementById('hero-tag2').textContent=t.tag2;
-  document.getElementById('hero-tag3').textContent=t.tag3;
-  document.getElementById('vid-title').textContent=t.vid;
-  document.getElementById('lb-h1').textContent=t.lb_h1;
-  document.getElementById('lb-h2').textContent=t.lb_h2;
-  document.getElementById('lb-h3').textContent=t.lb_h3;
-  document.getElementById('lb-h4').textContent=t.lb_h4;
-  document.getElementById('btn-quiz-lbl').textContent=t.btn_quiz;
-  document.getElementById('ll-title').textContent=t.ll_title;
-  document.getElementById('ll1').textContent=t.ll1;
-  document.getElementById('ll2').textContent=t.ll2;
-  document.getElementById('ll3').textContent=t.ll3;
-  document.getElementById('ll4').textContent=t.ll4;
-  document.getElementById('qc-title').textContent=t.qc_title;
-  document.getElementById('qc-sub').textContent=t.qc_sub;
-  document.getElementById('qc-btn').textContent=t.qc_btn;
-  document.getElementById('prog-title').textContent=t.prog_title;
-  document.getElementById('prog-sub').textContent=t.prog_sub;
-  document.getElementById('prog-pct').textContent=t.prog_pct;
+  const t=T[lang], l=L();
+  $('topbar-title').textContent=t.topbar;
+  $('bc-subject').textContent=t.bc_subject;
+  $('bc-lesson').textContent=l.bc_lesson;
+  $('lesson-main-title').textContent=l.main_title;
+  $('lesson-main-desc').textContent=l.main_desc;
+  $('hero-tag1').textContent=l.tag1;
+  $('hero-tag2').textContent=l.tag2;
+  $('hero-tag3').textContent=t.tag3;
+  $('vid-title').textContent=l.vid;
+  $('vid-dur').textContent=l.dur;
+  document.querySelectorAll('.lesson-pane').forEach(p=>{
+    if(Number(p.dataset.lesson)!==currentLesson)return;
+    p.querySelectorAll('[data-h]').forEach(h=>{h.textContent=l.heads[Number(h.dataset.h)];});
+  });
+  $('btn-quiz-lbl').textContent=t.btn_quiz;
+  $('ll-title').textContent=t.ll_title;
+  ['ll1','ll2','ll3','ll4'].forEach(k=>{$(k).textContent=t[k];});
+  $('qc-title').textContent=t.qc_title;
+  $('qc-sub').textContent=l.qc_sub;
+  $('qc-btn').textContent=t.qc_btn;
+  $('prog-title').textContent=t.prog_title;
+  $('prog-sub').textContent=t.prog_sub;
+  $('prog-pct').textContent=t.prog_pct;
   document.querySelectorAll('.lp-btn').forEach((b,i)=>b.classList.toggle('active',['om','en'][i]===lang));
 }
-function startQuiz(){currentQ=0;score=0;answered=false;document.getElementById('lesson-section').style.display='none';document.getElementById('quiz-section').classList.add('active');renderQ();}
-function renderQ(){const t=T[currentLang];const q=t.questions[currentQ];const isLast=currentQ===t.questions.length-1;document.getElementById('quiz-content').innerHTML=`<div class="q-card"><div class="q-num">${currentLang==='om'?'Gaaffii':'Question'} ${currentQ+1}/${t.questions.length}</div><div class="q-text">${q.text}</div><div class="options">${q.opts.map((o,i)=>`<button class="opt-btn" id="opt-${i}" onclick="answer(${i})"><div class="opt-letter">${['A','B','C','D'][i]}</div><span>${o}</span></button>`).join('')}</div><div id="feedback"></div></div><button class="btn-next-q" id="btn-next" style="display:none" onclick="nextQ()">${isLast?t.q_finish:t.q_next}</button>`;}
-function answer(idx){if(answered)return;answered=true;const t=T[currentLang];const q=t.questions[currentQ];const ok=idx===q.ans;if(ok)score++;document.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add('correct');if(i===idx&&!ok)b.classList.add('wrong');});document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'ok':'err'}">${ok?t.fb_correct:t.fb_wrong+'<strong>'+q.opts[q.ans]+'</strong>'}<br/><small>${q.exp}</small></div>`;document.getElementById('btn-next').style.display='block';}
-function nextQ(){const t=T[currentLang];if(currentQ<t.questions.length-1){currentQ++;answered=false;renderQ();}else{showResult();}}
-function showResult(){const t=T[currentLang];const pct=Math.round((score/t.questions.length)*100);let emoji,label;if(pct>=80){emoji='🏆';label=t.result_excellent;}else if(pct>=60){emoji='⭐';label=t.result_good;}else{emoji='💪';label=t.result_try;}document.getElementById('quiz-content').innerHTML=`<div class="result-box"><div class="result-emoji">${emoji}</div><div class="result-score">${pct}%</div><div class="result-label">${label} — ${score}/${t.questions.length}</div><button class="btn-retry" onclick="startQuiz()">${t.btn_retry}</button><button class="btn-dashboard" onclick="window.location.href='kakuu_dashboard.html'">${t.btn_dashboard}</button></div>`;}
-(function(){const u=localStorage.getItem('kakuu_user');const tok=localStorage.getItem('kakuu_token');if(!u||!tok){window.location.href='index.html';return;}try{const user=JSON.parse(u);const name=user.name||user.email?.split('@')[0]||'Barataa';document.getElementById('sidebar-username').textContent=name;document.getElementById('sidebar-avatar').textContent=name.charAt(0).toUpperCase();}catch(e){window.location.href='index.html';}})();
-setLang(currentLang);
+function showLesson(i){
+  currentLesson=i;
+  document.querySelectorAll('.lesson-pane').forEach(p=>{p.style.display=Number(p.dataset.lesson)===i?'':'none';});
+  document.querySelectorAll('.ll-item[data-go]').forEach(it=>it.classList.toggle('active',Number(it.dataset.go)===i));
+  $('quiz-section').classList.remove('active');
+  $('lesson-section').style.display='';
+  history.replaceState(null,'','?l='+(i+1));
+  setLang(currentLang);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.ll-item[data-go]').forEach(it=>it.addEventListener('click',()=>showLesson(Number(it.dataset.go))));
+function startQuiz(){currentQ=0;score=0;answered=false;$('lesson-section').style.display='none';$('quiz-section').classList.add('active');renderQ();}
+function renderQ(){const t=T[currentLang];const qs=L().questions;const q=qs[currentQ];const isLast=currentQ===qs.length-1;$('quiz-content').innerHTML=`<div class="q-card"><div class="q-num">${currentLang==='om'?'Gaaffii':'Question'} ${currentQ+1}/${qs.length}</div><div class="q-text">${q.text}</div><div class="options">${q.opts.map((o,i)=>`<button class="opt-btn" id="opt-${i}" onclick="answer(${i})"><div class="opt-letter">${['A','B','C','D'][i]}</div><span>${o}</span></button>`).join('')}</div><div id="feedback"></div></div><button class="btn-next-q" id="btn-next" style="display:none" onclick="nextQ()">${isLast?t.q_finish:t.q_next}</button>`;}
+function answer(idx){if(answered)return;answered=true;const t=T[currentLang];const q=L().questions[currentQ];const ok=idx===q.ans;if(ok)score++;document.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add('correct');if(i===idx&&!ok)b.classList.add('wrong');});$('feedback').innerHTML=`<div class="feedback ${ok?'ok':'err'}">${ok?t.fb_correct:t.fb_wrong+'<strong>'+q.opts[q.ans]+'</strong>'}<br/><small>${q.exp}</small></div>`;$('btn-next').style.display='block';}
+function nextQ(){if(currentQ<L().questions.length-1){currentQ++;answered=false;renderQ();}else{showResult();}}
+function showResult(){const t=T[currentLang];const n=L().questions.length;const pct=Math.round((score/n)*100);let emoji,label;if(pct>=80){emoji='🏆';label=t.result_excellent;}else if(pct>=60){emoji='⭐';label=t.result_good;}else{emoji='💪';label=t.result_try;}const hasNext=currentLesson<T[currentLang].lessons.length-1;$('quiz-content').innerHTML=`<div class="result-box"><div class="result-emoji">${emoji}</div><div class="result-score">${pct}%</div><div class="result-label">${label} — ${score}/${n}</div><button class="btn-retry" onclick="startQuiz()">${t.btn_retry}</button>${hasNext?`<button class="btn-dashboard" onclick="showLesson(${currentLesson+1})">${t.btn_next_lesson}</button>`:`<button class="btn-dashboard" onclick="window.location.href='kakuu_dashboard.html'">${t.btn_dashboard}</button>`}</div>`;}
+(function(){const u=localStorage.getItem('kakuu_user');const tok=localStorage.getItem('kakuu_token');if(!u||!tok){window.location.href='index.html';return;}try{const user=JSON.parse(u);const name=user.name||user.email?.split('@')[0]||'Barataa';$('sidebar-username').textContent=name;$('sidebar-avatar').textContent=name.charAt(0).toUpperCase();}catch(e){window.location.href='index.html';}})();
+showLesson(currentLesson);
 </script>
 </body>
 </html>
