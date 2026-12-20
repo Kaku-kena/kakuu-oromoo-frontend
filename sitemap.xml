@@ -9,12 +9,4 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- Subjects -->
-  <url>
-    <loc>https://kakuuoromoo.com/kakuu_dandeettii.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
 </urlset>
