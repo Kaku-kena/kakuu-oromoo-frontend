@@ -215,6 +215,53 @@
               <p><strong>Barataan</strong> <strong>barsiisaa</strong> isaa irraa <strong>barnoota</strong> haaraa <strong>baratee</strong>.</p>
             </div>
           </div>
+          <!-- Lesson 3: Seerluga -->
+          <div class="card lesson-body lesson-pane" data-lesson="2" style="display:none">
+            <h2 data-h="0">Seerlugni Maali?</h2>
+            <p>Seerlugni seera jechoonni akkamitti walitti dhufanii hima ijaaran nu barsiisu dha. Barnoota kana keessatti gosa jechootaa lama — <span class="key-word">maqaa</span> fi <span class="key-word">gochima</span> — fi akkaataa isaan hima keessatti itti fayyadamnu ni baranna.</p>
+            <h2 data-h="1">Maqaa (Nouns)</h2>
+            <p>Maqaan jecha nama, bakka, ykn waan tokko ittiin waamnu dha:</p>
+            <ul>
+              <li><strong>Nama:</strong> Caaltuu, Tolasaa, barataa, barsiisaa</li>
+              <li><strong>Bakka:</strong> Finfinnee, mana, mana barumsaa</li>
+              <li><strong>Waan:</strong> kitaaba, muka, saree, bishaan</li>
+            </ul>
+            <div class="example-box">
+              <div class="ex-label">➕ Baay'ina / Plurals</div>
+              <p>
+                <strong>barataa</strong> → <strong>barattoota</strong> — students<br/>
+                <strong>kitaaba</strong> → <strong>kitaabota</strong> — books<br/>
+                <strong>saree</strong> → <strong>sareewwan</strong> — dogs<br/>
+                <strong>muka</strong> → <strong>mukkeen</strong> — trees<br/>
+                <strong>gaaffii</strong> → <strong>gaaffilee</strong> — questions
+              </p>
+            </div>
+            <h2 data-h="2">Gochima (Verbs)</h2>
+            <p>Gochimni jecha hojii ykn gocha agarsiisu dha. Bifti madda isaa yeroo baay'ee <span class="key-word">-uu</span> dhaan xumurama:</p>
+            <ul>
+              <li><strong>deemuu</strong> — to go</li>
+              <li><strong>nyaachuu</strong> — to eat</li>
+              <li><strong>dubbisuu</strong> — to read</li>
+              <li><strong>barreessuu</strong> — to write</li>
+            </ul>
+            <div class="example-box">
+              <div class="ex-label">🔁 Gochima "deemuu" — Yeroo Ammaa / Present</div>
+              <p>
+                <strong>Ani</strong> deema · <strong>Ati</strong> deemta · <strong>Inni</strong> deema · <strong>Isheen</strong> deemti<br/>
+                <strong>Nuti</strong> deemna · <strong>Isin</strong> deemtu · <strong>Isaan</strong> deemu
+              </p>
+            </div>
+            <h2 data-h="3">Hima Salphaa (Simple Sentences)</h2>
+            <p>Afaan Oromoo keessatti gochimni yeroo baay'ee <strong>dhuma</strong> hima irratti argama: <span class="key-word">Raawwataa</span> + <span class="key-word">Wanta</span> + <span class="key-word">Gochima</span>.</p>
+            <div class="example-box">
+              <div class="ex-label">✏️ Fakkeenya / Examples</div>
+              <p>
+                <strong>Caaltuun</strong> kitaaba <strong>dubbisti</strong>. — Caaltuu reads a book.<br/>
+                <strong>Tolasaan</strong> bishaan <strong>dhuga</strong>. — Tolasaa drinks water.<br/>
+                <strong>Ani</strong> mana barumsaa <strong>deema</strong>. — I go to school.
+              </p>
+            </div>
+          </div>
           <div class="lesson-nav">
             <button class="btn-back" onclick="window.location.href='kakuu_dashboard.html'">← Dashboard</button>
             <button class="btn-quiz" onclick="startQuiz()" id="btn-quiz-lbl">🧠 Quiz Jalqabi →</button>
@@ -229,7 +276,7 @@
           <div class="card-title" id="ll-title">📚 Ramaddiiwan Kutaa Kanaa</div>
           <div class="ll-item active" data-go="0"><div class="ll-num">01</div><div class="ll-name" id="ll1">Qubee Afaan Oromoo</div><div class="ll-done">▶</div></div>
           <div class="ll-item" data-go="1"><div class="ll-num">02</div><div class="ll-name" id="ll2">Jechoota fi Hiika Isaanii</div><div class="ll-done">▶</div></div>
-          <div class="ll-item"><div class="ll-num">03</div><div class="ll-name" id="ll3">Seerluga: Maqaa fi Gochima</div><div class="ll-done">🔒</div></div>
+          <div class="ll-item" data-go="2"><div class="ll-num">03</div><div class="ll-name" id="ll3">Seerluga: Maqaa fi Gochima</div><div class="ll-done">▶</div></div>
           <div class="ll-item"><div class="ll-num">04</div><div class="ll-name" id="ll4">Barreeffama Keeyyataa</div><div class="ll-done">🔒</div></div>
         </div>
         <div class="quiz-card-side">
@@ -287,6 +334,20 @@ const T={
           {text:'"Barsiisaa" jechuun eenyu?', opts:['Nama barachaa jiru','Nama barsiisu','Mana barumsaa','Kitaaba'], ans:1, exp:'Barsiisaan nama barsiisu (teacher) dha.'},
           {text:'Jechoonni "barataa", "barsiisaa" fi "barnoota" hundee kam irraa dhufan?', opts:['bar-','bara-','bare-','ba-'], ans:0, exp:'Hundee "bar-" (baruu) irraa dhufan.'}
         ]
+      },
+      {
+        bc_lesson:'Seerluga: Maqaa fi Gochima', main_title:'Seerluga: Maqaa fi Gochima',
+        main_desc:'Maqaa, gochima fi akkaataa hima salphaa itti ijaarru baradi!',
+        tag1:'⏱ Daqiiqaa 40', tag2:'📊 Sadarkaa Gidduu', vid:'Maqaa fi Gochima — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 20:00',
+        heads:['Seerlugni Maali?','Maqaa','Gochima','Hima Salphaa'],
+        qc_sub:'Maqaa fi gochima baratte — beekumsa kee mirkaneessi!',
+        questions:[
+          {text:'Kanneen armaan gadii keessaa maqaan kami?', opts:['deemuu','kitaaba','dubbisuu','barreessuu'], ans:1, exp:'"kitaaba" maqaa waan tokkoo ti.'},
+          {text:'Kanneen armaan gadii keessaa gochimni kami?', opts:['mana','saree','barreessuu','Finfinnee'], ans:2, exp:'"barreessuu" gocha agarsiisa — gochima dha.'},
+          {text:'Baay\'inni "barataa" maali?', opts:['barataawwan','barattoota','barataalee','barataan'], ans:1, exp:'barataa → barattoota.'},
+          {text:'Hima Afaan Oromoo keessatti gochimni yeroo baay\'ee eessa argama?', opts:['Jalqaba','Gidduu','Dhuma','Bakka kamiyyuu'], ans:2, exp:'Gochimni dhuma hima irratti argama: Ani mana barumsaa deema.'},
+          {text:'"Isheen mana barumsaa ____." Bakka duwwaa guuti.', opts:['deema','deemti','deemna','deemu'], ans:1, exp:'Isheen deemti — she goes.'}
+        ]
       }
     ]
   },
@@ -327,6 +388,20 @@ const T={
           {text:'What is the opposite of "dhufuu" (to come)?', opts:['deemuu','dubbachuu','barachuu','haasa\'uu'], ans:0, exp:'dhufuu ↔ deemuu (to come ↔ to go).'},
           {text:'Who is a "barsiisaa"?', opts:['Someone who is learning','Someone who teaches','A school','A book'], ans:1, exp:'A barsiisaa is a teacher — someone who teaches.'},
           {text:'Which root do "barataa", "barsiisaa" and "barnoota" share?', opts:['bar-','bara-','bare-','ba-'], ans:0, exp:'They all come from the root "bar-" (to learn).'}
+        ]
+      },
+      {
+        bc_lesson:'Grammar: Nouns & Verbs', main_title:'Grammar: Nouns & Verbs',
+        main_desc:'Learn nouns, verbs and how to build simple sentences!',
+        tag1:'⏱ 40 minutes', tag2:'📊 Intermediate', vid:'Nouns & Verbs — Video Lesson', dur:'⏱ 20:00 minutes',
+        heads:['What is Grammar?','Nouns','Verbs','Simple Sentences'],
+        qc_sub:'You\'ve learned nouns and verbs — test your knowledge!',
+        questions:[
+          {text:'Which of these is a noun?', opts:['deemuu','kitaaba','dubbisuu','barreessuu'], ans:1, exp:'"kitaaba" (book) is a noun — the name of a thing.'},
+          {text:'Which of these is a verb?', opts:['mana','saree','barreessuu','Finfinnee'], ans:2, exp:'"barreessuu" (to write) shows an action — it is a verb.'},
+          {text:'What is the plural of "barataa" (student)?', opts:['barataawwan','barattoota','barataalee','barataan'], ans:1, exp:'barataa → barattoota.'},
+          {text:'Where does the verb usually go in an Afaan Oromoo sentence?', opts:['At the start','In the middle','At the end','Anywhere'], ans:2, exp:'The verb usually comes last: Ani mana barumsaa deema.'},
+          {text:'"Isheen mana barumsaa ____." (She goes to school.) Fill in the blank.', opts:['deema','deemti','deemna','deemu'], ans:1, exp:'Isheen deemti — she goes.'}
         ]
       }
     ]
