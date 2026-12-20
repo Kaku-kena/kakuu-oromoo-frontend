@@ -183,14 +183,14 @@
             <div class="video-inner">
               <div class="play-btn">▶</div>
               <div class="video-title" id="vid-title">Herrega Afaan Oromoo — Viidiyoo Barnoota</div>
-              <div class="video-dur">⏱ Daqiiqaa 15:00</div>
+              <div class="video-dur" id="vid-dur">⏱ Daqiiqaa 15:00</div>
             </div>
           </div>
 
           <!-- Content -->
-          <div class="card lesson-body">
-            <h2 id="lb-h1">Lakkoofsa Afaan Oromoo</h2>
-            <p id="lb-p1">Afaan Oromoo keessatti lakkoofsi maqaa ofii qaba. Lakkoofsa 1 hanga 10 baruun jalqabna — kun bu'uura herrega hundaa dha.</p>
+          <div class="card lesson-body lesson-pane" data-lesson="0">
+            <h2 data-h="0">Lakkoofsa Afaan Oromoo</h2>
+            <p data-p="0">Afaan Oromoo keessatti lakkoofsi maqaa ofii qaba. Lakkoofsa 1 hanga 10 baruun jalqabna — kun bu'uura herrega hundaa dha.</p>
 
             <div class="example-box">
               <div class="ex-label">📚 Lakkoofsa 1–10 / Numbers 1–10</div>
@@ -208,30 +208,30 @@
               </p>
             </div>
 
-            <h2 id="lb-h2">Ida'uu (Addition / +)</h2>
-            <p id="lb-p2">Ida'uun lakkoofsota lama walitti dabaluu dha. Afaan Oromoo keessatti "ida'uu" ykn "dabaluu" jedhama.</p>
+            <h2 data-h="1">Ida'uu (Addition / +)</h2>
+            <p data-p="1">Ida'uun lakkoofsota lama walitti dabaluu dha. Afaan Oromoo keessatti "ida'uu" ykn "dabaluu" jedhama.</p>
             <ul>
               <li><span class="key-word">Tokko + Lama = Sadii</span> → 1 + 2 = 3</li>
               <li><span class="key-word">Afur + Shan = Sagal</span> → 4 + 5 = 9</li>
               <li><span class="key-word">Kudhan + Kudhan = Digdama</span> → 10 + 10 = 20</li>
             </ul>
 
-            <h2 id="lb-h3">Hir'isuu (Subtraction / −)</h2>
-            <p id="lb-p3">Hir'isuun lakkoofsa tokkoo irraa biraa kaasuu dha. "Hir'isuu" ykn "baasuu" jedhama.</p>
+            <h2 data-h="2">Hir'isuu (Subtraction / −)</h2>
+            <p data-p="2">Hir'isuun lakkoofsa tokkoo irraa biraa kaasuu dha. "Hir'isuu" ykn "baasuu" jedhama.</p>
             <ul>
               <li><span class="key-word">Kudhan − Afur = Ja'a</span> → 10 − 4 = 6</li>
               <li><span class="key-word">Sagal − Sadii = Ja'a</span> → 9 − 3 = 6</li>
             </ul>
 
-            <h2 id="lb-h4">Baay'isuu (Multiplication / ×)</h2>
-            <p id="lb-p4">Baay'isuun lakkoofsa yeroo murtaa'ame dabaluu dha. "Baay'isuu" jedhama.</p>
+            <h2 data-h="3">Baay'isuu (Multiplication / ×)</h2>
+            <p data-p="3">Baay'isuun lakkoofsa yeroo murtaa'ame dabaluu dha. "Baay'isuu" jedhama.</p>
             <ul>
               <li><span class="key-word">Lama × Sadii = Ja'a</span> → 2 × 3 = 6</li>
               <li><span class="key-word">Afur × Shan = Digdama</span> → 4 × 5 = 20</li>
             </ul>
 
-            <h2 id="lb-h5">Hiruu (Division / ÷)</h2>
-            <p id="lb-p5">Hiruun lakkoofsa qoqqooduu dha. "Hiruu" jedhama.</p>
+            <h2 data-h="4">Hiruu (Division / ÷)</h2>
+            <p data-p="4">Hiruun lakkoofsa qoqqooduu dha. "Hiruu" jedhama.</p>
             <ul>
               <li><span class="key-word">Kudhan ÷ Lama = Shan</span> → 10 ÷ 2 = 5</li>
               <li><span class="key-word">Sagal ÷ Sadii = Sadii</span> → 9 ÷ 3 = 3</li>
@@ -246,6 +246,51 @@
                 <strong>50</strong> = Shantamaa<br/>
                 <strong>100</strong> = Dhibba &nbsp;|&nbsp;
                 <strong>1000</strong> = Kuma
+              </p>
+            </div>
+          </div>
+
+          <!-- Lesson 2: Hir'isuu fi Baay'isuu -->
+          <div class="card lesson-body lesson-pane" data-lesson="1" style="display:none">
+            <h2 data-h="0">Hir'isuu (Subtraction / −)</h2>
+            <p data-p="0">Hir'isuun lakkoofsa guddaa irraa lakkoofsa xiqqaa kaasuu dha. Deebiin isaa "hambaa" jedhama — waan hafe.</p>
+            <ul>
+              <li><span class="key-word">Kudha shan − Shan = Kudhan</span> → 15 − 5 = 10</li>
+              <li><span class="key-word">Digdama − Saddeet = Kudha lama</span> → 20 − 8 = 12</li>
+              <li><span class="key-word">Soddoma − Kudhan = Digdama</span> → 30 − 10 = 20</li>
+            </ul>
+            <div class="example-box">
+              <div class="ex-label">🍊 Fakkeenya / Example</div>
+              <p>Caaltuun burtukaana 12 qabdi. Obboleessa isheetiif 5 kennite. Meeqa hafte?<br/>
+              <strong>12 − 5 = 7</strong> → Torba hafte.</p>
+            </div>
+            <h2 data-h="1">Baay'isuu (Multiplication / ×)</h2>
+            <p data-p="1">Baay'isuun ida'uu irra deebi'amaa dha — lakkoofsa tokko yeroo baay'ee walitti ida'uu.</p>
+            <ul>
+              <li><span class="key-word">3 × 4</span> = 4 + 4 + 4 = <strong>12</strong> (Kudha lama)</li>
+              <li><span class="key-word">2 × 5</span> = 5 + 5 = <strong>10</strong> (Kudhan)</li>
+            </ul>
+            <h2 data-h="2">Gabatee Baay'isuu (Times Tables)</h2>
+            <p data-p="2">Gabatee baay'isuu qalbiin qabachuun herrega saffisaan hojjechuuf si gargaara.</p>
+            <div class="example-box">
+              <div class="ex-label">✖️ Gabatee 2 fi 5 / Tables of 2 and 5</div>
+              <p>
+                2 × 1 = 2 &nbsp;|&nbsp; 2 × 2 = 4 &nbsp;|&nbsp; 2 × 3 = 6 &nbsp;|&nbsp; 2 × 4 = 8 &nbsp;|&nbsp; 2 × 5 = 10<br/>
+                5 × 1 = 5 &nbsp;|&nbsp; 5 × 2 = 10 &nbsp;|&nbsp; 5 × 3 = 15 &nbsp;|&nbsp; 5 × 4 = 20 &nbsp;|&nbsp; 5 × 5 = 25
+              </p>
+            </div>
+            <h2 data-h="3">Rakkoo Jechaa (Word Problems)</h2>
+            <p data-p="3">Rakkoo jechaa keessatti jalqaba gaaffiin maal akka barbaadu hubadhu, achiis hojii sirrii (−, ×) filadhu.</p>
+            <div class="example-box">
+              <div class="ex-label">💰 Fakkeenya / Example</div>
+              <p>Tolasaan guyyaa tokkotti birrii 5 qusata. Guyyaa 6 keessatti meeqa qusata?<br/>
+              <strong>5 × 6 = 30</strong> → Birrii soddoma.</p>
+            </div>
+            <div class="example-box">
+              <div class="ex-label">💡 Lakkoofsa 11–25 / Numbers 11–25</div>
+              <p>
+                <strong>11</strong> = Kudha tokko &nbsp;|&nbsp; <strong>12</strong> = Kudha lama &nbsp;|&nbsp; <strong>15</strong> = Kudha shan<br/>
+                <strong>20</strong> = Digdama &nbsp;|&nbsp; <strong>25</strong> = Digdamii shan
               </p>
             </div>
           </div>
@@ -268,8 +313,8 @@
       <div>
         <div class="lesson-list-card">
           <div class="card-title" id="ll-title">📚 Ramaddiiwan Kutaa Kanaa</div>
-          <div class="ll-item active"><div class="ll-num">01</div><div class="ll-name" id="ll1">Lakkoofsa fi Ida'uu</div><div class="ll-done">▶</div></div>
-          <div class="ll-item"><div class="ll-num">02</div><div class="ll-name" id="ll2">Hir'isuu fi Baay'isuu</div><div class="ll-done">🔒</div></div>
+          <div class="ll-item active" data-go="0"><div class="ll-num">01</div><div class="ll-name" id="ll1">Lakkoofsa fi Ida'uu</div><div class="ll-done">▶</div></div>
+          <div class="ll-item" data-go="1"><div class="ll-num">02</div><div class="ll-name" id="ll2">Hir'isuu fi Baay'isuu</div><div class="ll-done">▶</div></div>
           <div class="ll-item"><div class="ll-num">03</div><div class="ll-name" id="ll3">Herrega Guyyaa Guyyaa</div><div class="ll-done">🔒</div></div>
           <div class="ll-item"><div class="ll-num">04</div><div class="ll-name" id="ll4">Saayinsii: Uumama</div><div class="ll-done">🔒</div></div>
         </div>
@@ -295,63 +340,91 @@
 // ══ TRANSLATIONS ══
 const T = {
   om:{
-    topbar:'🔢 Herrega fi Saayinsii',
-    bc_subject:'Herrega fi Saayinsii', bc_lesson:'Lakkoofsa fi Ida\'uu',
-    main_title:'Herrega: Lakkoofsa fi Ida\'uu',
-    main_desc:'Lakkoofsa Afaan Oromoo baradhu — Ida\'uu, Hir\'isuu, Baay\'isuu fi Hiruu jalqabaa irraa!',
-    tag1:'⏱ Daqiiqaa 30', tag2:'📊 Sadarkaa Jalqabaa', tag3:'🔢 Herrega fi Saayinsii',
-    vid:'Herrega Afaan Oromoo — Viidiyoo Barnoota',
-    lb_h1:'Lakkoofsa Afaan Oromoo', lb_p1:'Afaan Oromoo keessatti lakkoofsi maqaa ofii qaba. Lakkoofsa 1 hanga 10 baruun jalqabna — kun bu\'uura herrega hundaa dha.',
-    lb_h2:'Ida\'uu (Addition / +)', lb_p2:'Ida\'uun lakkoofsota lama walitti dabaluu dha. Afaan Oromoo keessatti "ida\'uu" ykn "dabaluu" jedhama.',
-    lb_h3:'Hir\'isuu (Subtraction / −)', lb_p3:'Hir\'isuun lakkoofsa tokkoo irraa biraa kaasuu dha.',
-    lb_h4:'Baay\'isuu (Multiplication / ×)', lb_p4:'Baay\'isuun lakkoofsa yeroo murtaa\'ame dabaluu dha.',
-    lb_h5:'Hiruu (Division / ÷)', lb_p5:'Hiruun lakkoofsa qoqqooduu dha.',
+    topbar:'🔢 Herrega fi Saayinsii', bc_subject:'Herrega fi Saayinsii', tag3:'🔢 Herrega fi Saayinsii',
     btn_quiz:'🧠 Quiz Jalqabi →',
     ll_title:'📚 Ramaddiiwan Kutaa Kanaa',
     ll1:'Lakkoofsa fi Ida\'uu', ll2:'Hir\'isuu fi Baay\'isuu', ll3:'Herrega Guyyaa Guyyaa', ll4:'Saayinsii: Uumama',
-    qc_title:'🧠 Quiz Qophaa\'eera!', qc_sub:'Barnoota kana xumurtee beekumsa kee mirkaneessi — gaaffii 5 qofa!', qc_btn:'Quiz Jalqabi →',
+    qc_title:'🧠 Quiz Qophaa\'eera!', qc_btn:'Quiz Jalqabi →',
     prog_title:'📊 Guddinni Kee', prog_sub:'Herrega fi Saayinsii', prog_pct:'45% — Ramaddii 26/58',
-    user_role:'Barattuun',
     q_next:'Itti Aanee →', q_finish:'Xumuri ✅',
     fb_correct:'✅ Sirrii dha! 🎉', fb_wrong:'❌ Dogoggoraa! Deebiin sirrii: ',
     result_excellent:'Baay\'ee Gaarii! 🏆', result_good:'Gaarii! 👍', result_try:'Yaali Irra Deebi\'i 💪',
-    btn_retry:'🔄 Irra Deebi\'i', btn_dashboard:'🏠 Dashboard',
-    questions:[
-      {text:'Afaan Oromoo keessatti lakkoofsi 5 akkamiin jedhama?', opts:['Afur','Shan','Ja\'a','Torba'], ans:1, exp:'"Shan" jechuun 5 dha.'},
-      {text:'Ida\'uun maal jechuudha?', opts:['Kaasuu','Qoqqooduu','Walitti dabaluu','Baay\'isuu'], ans:2, exp:'Ida\'uun lakkoofsota walitti dabaluu dha (+).'},
-      {text:'Kudhan (10) + Kudhan (10) = ?', opts:['Digdama (20)','Soddomaa (30)','Shan (5)','Kudhan (10)'], ans:0, exp:'10 + 10 = 20 = Digdama.'},
-      {text:'Lakkoofsi 100 Afaan Oromoo keessatti maal jedhama?', opts:['Kuma','Dhibba','Digdama','Soddomaa'], ans:1, exp:'"Dhibba" jechuun 100 dha.'},
-      {text:'Sagal (9) ÷ Sadii (3) = ?', opts:['Lama (2)','Afur (4)','Sadii (3)','Shan (5)'], ans:2, exp:'9 ÷ 3 = 3 = Sadii.'}
+    btn_retry:'🔄 Irra Deebi\'i', btn_dashboard:'🏠 Dashboard', btn_next_lesson:'📖 Ramaddii Itti Aanu →',
+    lessons:[
+      {
+        bc_lesson:'Lakkoofsa fi Ida\'uu', main_title:'Herrega: Lakkoofsa fi Ida\'uu',
+        main_desc:'Lakkoofsa Afaan Oromoo baradhu — Ida\'uu, Hir\'isuu, Baay\'isuu fi Hiruu jalqabaa irraa!',
+        tag1:'⏱ Daqiiqaa 30', tag2:'📊 Sadarkaa Jalqabaa', vid:'Herrega Afaan Oromoo — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 15:00',
+        heads:['Lakkoofsa Afaan Oromoo','Ida\'uu (Addition / +)','Hir\'isuu (Subtraction / −)','Baay\'isuu (Multiplication / ×)','Hiruu (Division / ÷)'],
+        paras:['Afaan Oromoo keessatti lakkoofsi maqaa ofii qaba. Lakkoofsa 1 hanga 10 baruun jalqabna — kun bu\'uura herrega hundaa dha.','Ida\'uun lakkoofsota lama walitti dabaluu dha. Afaan Oromoo keessatti "ida\'uu" ykn "dabaluu" jedhama.','Hir\'isuun lakkoofsa tokkoo irraa biraa kaasuu dha.','Baay\'isuun lakkoofsa yeroo murtaa\'ame dabaluu dha.','Hiruun lakkoofsa qoqqooduu dha.'],
+        qc_sub:'Barnoota kana xumurtee beekumsa kee mirkaneessi — gaaffii 5 qofa!',
+        questions:[
+          {text:'Afaan Oromoo keessatti lakkoofsi 5 akkamiin jedhama?', opts:['Afur','Shan','Ja\'a','Torba'], ans:1, exp:'"Shan" jechuun 5 dha.'},
+          {text:'Ida\'uun maal jechuudha?', opts:['Kaasuu','Qoqqooduu','Walitti dabaluu','Baay\'isuu'], ans:2, exp:'Ida\'uun lakkoofsota walitti dabaluu dha (+).'},
+          {text:'Kudhan (10) + Kudhan (10) = ?', opts:['Digdama (20)','Soddomaa (30)','Shan (5)','Kudhan (10)'], ans:0, exp:'10 + 10 = 20 = Digdama.'},
+          {text:'Lakkoofsi 100 Afaan Oromoo keessatti maal jedhama?', opts:['Kuma','Dhibba','Digdama','Soddomaa'], ans:1, exp:'"Dhibba" jechuun 100 dha.'},
+          {text:'Sagal (9) ÷ Sadii (3) = ?', opts:['Lama (2)','Afur (4)','Sadii (3)','Shan (5)'], ans:2, exp:'9 ÷ 3 = 3 = Sadii.'}
+        ]
+      },
+      {
+        bc_lesson:'Hir\'isuu fi Baay\'isuu', main_title:'Herrega: Hir\'isuu fi Baay\'isuu',
+        main_desc:'Hir\'isuu fi baay\'isuu gadi fageenyaan baradhu — gabatee baay\'isuu fi rakkoo jechaa dabalatee!',
+        tag1:'⏱ Daqiiqaa 35', tag2:'📊 Sadarkaa Jalqabaa', vid:'Hir\'isuu fi Baay\'isuu — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 18:00',
+        heads:['Hir\'isuu (Subtraction / −)','Baay\'isuu (Multiplication / ×)','Gabatee Baay\'isuu','Rakkoo Jechaa'],
+        paras:['Hir\'isuun lakkoofsa guddaa irraa lakkoofsa xiqqaa kaasuu dha. Deebiin isaa "hambaa" jedhama — waan hafe.','Baay\'isuun ida\'uu irra deebi\'amaa dha — lakkoofsa tokko yeroo baay\'ee walitti ida\'uu.','Gabatee baay\'isuu qalbiin qabachuun herrega saffisaan hojjechuuf si gargaara.','Rakkoo jechaa keessatti jalqaba gaaffiin maal akka barbaadu hubadhu, achiis hojii sirrii (−, ×) filadhu.'],
+        qc_sub:'Hir\'isuu fi baay\'isuu baratte — beekumsa kee mirkaneessi!',
+        questions:[
+          {text:'Kudha shan (15) − Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Shan (5)','Kudha lama (12)'], ans:0, exp:'15 − 5 = 10 = Kudhan.'},
+          {text:'Sadii (3) × Afur (4) = ?', opts:['Torba (7)','Kudha lama (12)','Kudhan (10)','Kudha afur (14)'], ans:1, exp:'3 × 4 = 4 + 4 + 4 = 12 = Kudha lama.'},
+          {text:'Baay\'isuun maal wajjin walfakkaata?', opts:['Ida\'uu irra deebi\'amaa','Hir\'isuu','Hiruu','Lakkaa\'uu qofa'], ans:0, exp:'Baay\'isuun ida\'uu irra deebi\'amaa dha: 3 × 4 = 4 + 4 + 4.'},
+          {text:'Shan (5) × Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Digdamii shan (25)','Soddoma (30)'], ans:2, exp:'5 × 5 = 25 = Digdamii shan.'},
+          {text:'Caaltuun burtukaana 12 qabdi, 5 kennite. Meeqa hafte?', opts:['Saddeet (8)','Torba (7)','Ja\'a (6)','Kudha torba (17)'], ans:1, exp:'12 − 5 = 7 = Torba.'}
+        ]
+      }
     ]
   },
   en:{
-    topbar:'🔢 Math & Science',
-    bc_subject:'Math & Science', bc_lesson:'Numbers & Addition',
-    main_title:'Math: Numbers & Addition',
-    main_desc:'Learn Oromo numbers — Addition, Subtraction, Multiplication and Division from scratch!',
-    tag1:'⏱ 30 minutes', tag2:'📊 Beginner', tag3:'🔢 Math & Science',
-    vid:'Oromo Math — Video Lesson',
-    lb_h1:'Oromo Numbers', lb_p1:'In Afaan Oromo, numbers have their own names. We start by learning numbers 1 to 10 — the foundation of all math.',
-    lb_h2:'Addition (Ida\'uu / +)', lb_p2:'Addition means combining two numbers together. In Afaan Oromo it is called "ida\'uu" or "dabaluu".',
-    lb_h3:'Subtraction (Hir\'isuu / −)', lb_p3:'Subtraction means taking one number away from another.',
-    lb_h4:'Multiplication (Baay\'isuu / ×)', lb_p4:'Multiplication means adding a number a set number of times.',
-    lb_h5:'Division (Hiruu / ÷)', lb_p5:'Division means splitting a number into equal parts.',
+    topbar:'🔢 Math & Science', bc_subject:'Math & Science', tag3:'🔢 Math & Science',
     btn_quiz:'🧠 Start Quiz →',
     ll_title:'📚 Lessons in This Subject',
     ll1:'Numbers & Addition', ll2:'Subtraction & Multiplication', ll3:'Everyday Math', ll4:'Science: Nature',
-    qc_title:'🧠 Quiz Ready!', qc_sub:'Test your knowledge after this lesson — only 5 questions!', qc_btn:'Start Quiz →',
+    qc_title:'🧠 Quiz Ready!', qc_btn:'Start Quiz →',
     prog_title:'📊 Your Progress', prog_sub:'Math & Science', prog_pct:'45% — Lesson 26/58',
-    user_role:'Learner',
     q_next:'Next →', q_finish:'Finish ✅',
     fb_correct:'✅ Correct! 🎉', fb_wrong:'❌ Wrong! The correct answer is: ',
     result_excellent:'Excellent! 🏆', result_good:'Good Job! 👍', result_try:'Try Again 💪',
-    btn_retry:'🔄 Try Again', btn_dashboard:'🏠 Dashboard',
-    questions:[
-      {text:'How do you say the number 5 in Afaan Oromo?', opts:['Afur','Shan','Ja\'a','Torba'], ans:1, exp:'"Shan" means 5 in Afaan Oromo.'},
-      {text:'What does "Ida\'uu" mean?', opts:['Subtract','Divide','Add','Multiply'], ans:2, exp:'Ida\'uu means addition (+).'},
-      {text:'Kudhan (10) + Kudhan (10) = ?', opts:['Digdama (20)','Soddomaa (30)','Shan (5)','Kudhan (10)'], ans:0, exp:'10 + 10 = 20 = Digdama.'},
-      {text:'What is 100 called in Afaan Oromo?', opts:['Kuma','Dhibba','Digdama','Soddomaa'], ans:1, exp:'"Dhibba" means 100.'},
-      {text:'Sagal (9) ÷ Sadii (3) = ?', opts:['Lama (2)','Afur (4)','Sadii (3)','Shan (5)'], ans:2, exp:'9 ÷ 3 = 3 = Sadii.'}
+    btn_retry:'🔄 Try Again', btn_dashboard:'🏠 Dashboard', btn_next_lesson:'📖 Next Lesson →',
+    lessons:[
+      {
+        bc_lesson:'Numbers & Addition', main_title:'Math: Numbers & Addition',
+        main_desc:'Learn Oromo numbers — Addition, Subtraction, Multiplication and Division from scratch!',
+        tag1:'⏱ 30 minutes', tag2:'📊 Beginner', vid:'Oromo Math — Video Lesson', dur:'⏱ 15:00 minutes',
+        heads:['Oromo Numbers','Addition (Ida\'uu / +)','Subtraction (Hir\'isuu / −)','Multiplication (Baay\'isuu / ×)','Division (Hiruu / ÷)'],
+        paras:['In Afaan Oromo, numbers have their own names. We start by learning numbers 1 to 10 — the foundation of all math.','Addition means combining two numbers together. In Afaan Oromo it is called "ida\'uu" or "dabaluu".','Subtraction means taking one number away from another.','Multiplication means adding a number a set number of times.','Division means splitting a number into equal parts.'],
+        qc_sub:'Test your knowledge after this lesson — only 5 questions!',
+        questions:[
+          {text:'How do you say the number 5 in Afaan Oromo?', opts:['Afur','Shan','Ja\'a','Torba'], ans:1, exp:'"Shan" means 5 in Afaan Oromo.'},
+          {text:'What does "Ida\'uu" mean?', opts:['Subtract','Divide','Add','Multiply'], ans:2, exp:'Ida\'uu means addition (+).'},
+          {text:'Kudhan (10) + Kudhan (10) = ?', opts:['Digdama (20)','Soddomaa (30)','Shan (5)','Kudhan (10)'], ans:0, exp:'10 + 10 = 20 = Digdama.'},
+          {text:'What is 100 called in Afaan Oromo?', opts:['Kuma','Dhibba','Digdama','Soddomaa'], ans:1, exp:'"Dhibba" means 100.'},
+          {text:'Sagal (9) ÷ Sadii (3) = ?', opts:['Lama (2)','Afur (4)','Sadii (3)','Shan (5)'], ans:2, exp:'9 ÷ 3 = 3 = Sadii.'}
+        ]
+      },
+      {
+        bc_lesson:'Subtraction & Multiplication', main_title:'Math: Subtraction & Multiplication',
+        main_desc:'Go deeper into subtraction and multiplication — including times tables and word problems!',
+        tag1:'⏱ 35 minutes', tag2:'📊 Beginner', vid:'Subtraction & Multiplication — Video Lesson', dur:'⏱ 18:00 minutes',
+        heads:['Subtraction (Hir\'isuu / −)','Multiplication (Baay\'isuu / ×)','Times Tables','Word Problems'],
+        paras:['Subtraction means taking a smaller number away from a bigger one. The answer is called the "difference" — what is left.','Multiplication is repeated addition — adding the same number several times.','Learning the times tables by heart helps you do math quickly.','In a word problem, first work out what the question is asking, then choose the right operation (−, ×).'],
+        qc_sub:'You\'ve learned subtraction and multiplication — test your knowledge!',
+        questions:[
+          {text:'Kudha shan (15) − Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Shan (5)','Kudha lama (12)'], ans:0, exp:'15 − 5 = 10 = Kudhan.'},
+          {text:'Sadii (3) × Afur (4) = ?', opts:['Torba (7)','Kudha lama (12)','Kudhan (10)','Kudha afur (14)'], ans:1, exp:'3 × 4 = 4 + 4 + 4 = 12 = Kudha lama.'},
+          {text:'Multiplication is the same as…', opts:['Repeated addition','Subtraction','Division','Counting only'], ans:0, exp:'Multiplication is repeated addition: 3 × 4 = 4 + 4 + 4.'},
+          {text:'Shan (5) × Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Digdamii shan (25)','Soddoma (30)'], ans:2, exp:'5 × 5 = 25 = Digdamii shan.'},
+          {text:'Caaltuu has 12 oranges and gives away 5. How many are left?', opts:['Saddeet (8)','Torba (7)','Ja\'a (6)','Kudha torba (17)'], ans:1, exp:'12 − 5 = 7 = Torba.'}
+        ]
+      }
     ]
   }
 };
@@ -359,62 +432,71 @@ const T = {
 // ══ STATE ══
 let currentLang = localStorage.getItem('kakuu_lang') || 'om';
 if(currentLang==='am') currentLang='om';
+let currentLesson = Number(new URLSearchParams(location.search).get('l')||1)-1;
+if(!(currentLesson>=0 && currentLesson<T.om.lessons.length)) currentLesson=0;
 let currentQ = 0, score = 0, answered = false;
+const $ = id => document.getElementById(id);
+function L(){ return T[currentLang].lessons[currentLesson]; }
 
 // ══ LANG ══
 function setLang(lang){
   currentLang = lang;
   localStorage.setItem('kakuu_lang', lang);
-  const t = T[lang];
-  document.getElementById('topbar-title').textContent = t.topbar;
-  document.getElementById('bc-subject').textContent = t.bc_subject;
-  document.getElementById('bc-lesson').textContent = t.bc_lesson;
-  document.getElementById('lesson-main-title').textContent = t.main_title;
-  document.getElementById('lesson-main-desc').textContent = t.main_desc;
-  document.getElementById('hero-tag1').textContent = t.tag1;
-  document.getElementById('hero-tag2').textContent = t.tag2;
-  document.getElementById('hero-tag3').textContent = t.tag3;
-  document.getElementById('vid-title').textContent = t.vid;
-  document.getElementById('lb-h1').textContent = t.lb_h1;
-  document.getElementById('lb-p1').textContent = t.lb_p1;
-  document.getElementById('lb-h2').textContent = t.lb_h2;
-  document.getElementById('lb-p2').textContent = t.lb_p2;
-  document.getElementById('lb-h3').textContent = t.lb_h3;
-  document.getElementById('lb-p3').textContent = t.lb_p3;
-  document.getElementById('lb-h4').textContent = t.lb_h4;
-  document.getElementById('lb-p4').textContent = t.lb_p4;
-  document.getElementById('lb-h5').textContent = t.lb_h5;
-  document.getElementById('lb-p5').textContent = t.lb_p5;
-  document.getElementById('btn-quiz-lbl').textContent = t.btn_quiz;
-  document.getElementById('ll-title').textContent = t.ll_title;
-  document.getElementById('ll1').textContent = t.ll1;
-  document.getElementById('ll2').textContent = t.ll2;
-  document.getElementById('ll3').textContent = t.ll3;
-  document.getElementById('ll4').textContent = t.ll4;
-  document.getElementById('qc-title').textContent = t.qc_title;
-  document.getElementById('qc-sub').textContent = t.qc_sub;
-  document.getElementById('qc-btn').textContent = t.qc_btn;
-  document.getElementById('prog-title').textContent = t.prog_title;
-  document.getElementById('prog-sub').textContent = t.prog_sub;
-  document.getElementById('prog-pct').textContent = t.prog_pct;
+  const t = T[lang], l = L();
+  $('topbar-title').textContent = t.topbar;
+  $('bc-subject').textContent = t.bc_subject;
+  $('bc-lesson').textContent = l.bc_lesson;
+  $('lesson-main-title').textContent = l.main_title;
+  $('lesson-main-desc').textContent = l.main_desc;
+  $('hero-tag1').textContent = l.tag1;
+  $('hero-tag2').textContent = l.tag2;
+  $('hero-tag3').textContent = t.tag3;
+  $('vid-title').textContent = l.vid;
+  $('vid-dur').textContent = l.dur;
+  const pane = document.querySelector(`.lesson-pane[data-lesson="${currentLesson}"]`);
+  pane.querySelectorAll('[data-h]').forEach(h => { h.textContent = l.heads[Number(h.dataset.h)]; });
+  pane.querySelectorAll('[data-p]').forEach(p => { p.textContent = l.paras[Number(p.dataset.p)]; });
+  $('btn-quiz-lbl').textContent = t.btn_quiz;
+  $('ll-title').textContent = t.ll_title;
+  ['ll1','ll2','ll3','ll4'].forEach(k => { $(k).textContent = t[k]; });
+  $('qc-title').textContent = t.qc_title;
+  $('qc-sub').textContent = l.qc_sub;
+  $('qc-btn').textContent = t.qc_btn;
+  $('prog-title').textContent = t.prog_title;
+  $('prog-sub').textContent = t.prog_sub;
+  $('prog-pct').textContent = t.prog_pct;
   document.querySelectorAll('.lp-btn').forEach((b,i)=>b.classList.toggle('active',['om','en'][i]===lang));
 }
+
+// ══ LESSONS ══
+function showLesson(i){
+  currentLesson = i;
+  document.querySelectorAll('.lesson-pane').forEach(p => { p.style.display = Number(p.dataset.lesson)===i ? '' : 'none'; });
+  document.querySelectorAll('.ll-item[data-go]').forEach(it => it.classList.toggle('active', Number(it.dataset.go)===i));
+  $('quiz-section').classList.remove('active');
+  $('lesson-section').style.display = '';
+  history.replaceState(null, '', '?l=' + (i+1));
+  setLang(currentLang);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.ll-item[data-go]').forEach(it => it.addEventListener('click', () => showLesson(Number(it.dataset.go))));
 
 // ══ QUIZ ══
 function startQuiz(){
   currentQ=0; score=0; answered=false;
-  document.getElementById('lesson-section').style.display='none';
-  document.getElementById('quiz-section').classList.add('active');
+  $('lesson-section').style.display='none';
+  $('quiz-section').classList.add('active');
   renderQ();
 }
 
 function renderQ(){
   const t=T[currentLang];
-  const q=t.questions[currentQ];
-  const isLast=currentQ===t.questions.length-1;
-  document.getElementById('quiz-content').innerHTML=`
+  const qs=L().questions;
+  const q=qs[currentQ];
+  const isLast=currentQ===qs.length-1;
+  $('quiz-content').innerHTML=`
     <div class="q-card">
-      <div class="q-num">${currentLang==='om'?'Gaaffii':'Question'} ${currentQ+1} / ${t.questions.length}</div>
+      <div class="q-num">${currentLang==='om'?'Gaaffii':'Question'} ${currentQ+1} / ${qs.length}</div>
       <div class="q-text">${q.text}</div>
       <div class="options">
         ${q.opts.map((o,i)=>`
@@ -433,7 +515,7 @@ function answer(idx){
   if(answered)return;
   answered=true;
   const t=T[currentLang];
-  const q=t.questions[currentQ];
+  const q=L().questions[currentQ];
   const ok=idx===q.ans;
   if(ok)score++;
   document.querySelectorAll('.opt-btn').forEach((b,i)=>{
@@ -441,17 +523,16 @@ function answer(idx){
     if(i===q.ans)b.classList.add('correct');
     if(i===idx&&!ok)b.classList.add('wrong');
   });
-  document.getElementById('feedback').innerHTML=`
+  $('feedback').innerHTML=`
     <div class="feedback ${ok?'ok':'err'}">
       ${ok?t.fb_correct:t.fb_wrong+'<strong>'+q.opts[q.ans]+'</strong>'}<br/>
       <small>${q.exp}</small>
     </div>`;
-  document.getElementById('btn-next').style.display='block';
+  $('btn-next').style.display='block';
 }
 
 function nextQ(){
-  const t=T[currentLang];
-  if(currentQ<t.questions.length-1){
+  if(currentQ<L().questions.length-1){
     currentQ++;
     answered=false;
     renderQ();
@@ -460,18 +541,22 @@ function nextQ(){
 
 function showResult(){
   const t=T[currentLang];
-  const pct=Math.round((score/t.questions.length)*100);
+  const n=L().questions.length;
+  const pct=Math.round((score/n)*100);
   let emoji,label;
   if(pct>=80){emoji='🏆';label=t.result_excellent;}
   else if(pct>=60){emoji='⭐';label=t.result_good;}
   else{emoji='💪';label=t.result_try;}
-  document.getElementById('quiz-content').innerHTML=`
+  const hasNext=currentLesson<t.lessons.length-1;
+  $('quiz-content').innerHTML=`
     <div class="result-box">
       <div class="result-emoji">${emoji}</div>
       <div class="result-score">${pct}%</div>
-      <div class="result-label">${label} — ${score}/${t.questions.length}</div>
+      <div class="result-label">${label} — ${score}/${n}</div>
       <button class="btn-retry" onclick="startQuiz()">${t.btn_retry}</button>
-      <button class="btn-dashboard" onclick="window.location.href='kakuu_dashboard.html'">${t.btn_dashboard}</button>
+      ${hasNext
+        ? `<button class="btn-dashboard" onclick="showLesson(${currentLesson+1})">${t.btn_next_lesson}</button>`
+        : `<button class="btn-dashboard" onclick="window.location.href='kakuu_dashboard.html'">${t.btn_dashboard}</button>`}
     </div>`;
 }
 
@@ -483,12 +568,12 @@ function showResult(){
   try{
     const user=JSON.parse(u);
     const name=user.name||user.email?.split('@')[0]||'Barataa';
-    document.getElementById('sidebar-username').textContent=name;
-    document.getElementById('sidebar-avatar').textContent=name.charAt(0).toUpperCase();
+    $('sidebar-username').textContent=name;
+    $('sidebar-avatar').textContent=name.charAt(0).toUpperCase();
   }catch(e){window.location.href='index.html';}
 })();
 
-setLang(currentLang);
+showLesson(currentLesson);
 </script>
 </body>
 </html>
