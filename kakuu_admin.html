@@ -280,50 +280,41 @@ document.head.appendChild(sdkScript);
 let supabaseClient = null;
 let currentLesson = null;
 
-// ════════════════════════════════════════
-// ADMIN EMAILS — Kanneen qofa seenuu danda'u
-// ════════════════════════════════════════
-const ADMIN_EMAILS = [
-  'miiltoooromiyaa6@gmail.com',
-];
 
 sdkScript.onload = async () => {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   // ── Admin Protection ──
-  const userJson = localStorage.getItem('kakuu_user');
-  const token = localStorage.getItem('kakuu_token');
-
-  if (!userJson || !token) {
-    alert('⚠️ Maaloo login godhi!');
+  // The real protection is in the database: only accounts in public.admins
+  // may update or delete (see supabase/002_admin_only_writes.sql). This check
+  // uses the signed-in Supabase session, so admin actions are sent with your
+  // login token instead of as an anonymous visitor.
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError || !user) {
+    alert('⚠️ Session kee dhumateera — maaloo irra deebi\'ii login godhi.');
     window.location.href = 'index.html';
     return;
   }
-
-  try {
-    const user = JSON.parse(userJson);
-    if (!ADMIN_EMAILS.includes(user.email)) {
-      alert('❌ Mirga hin qabdu — Admin qofa!');
-      window.location.href = 'kakuu_dashboard.html';
-      return;
-    }
-
-    // ── Secret Code Check ──
-    const adminCode = prompt('🔐 Admin code galchi:');
-    if (adminCode !== 'Kakuu2009*#$12') {
-      alert('❌ Code dogoggoraa — mirga hin qabdu!');
-      window.location.href = 'kakuu_dashboard.html';
-      return;
-    }
-
-  } catch(e) {
-    window.location.href = 'index.html';
+  const { data: isAdmin } = await supabaseClient.rpc('is_kakuu_admin');
+  if (isAdmin !== true) {
+    alert('❌ Mirga hin qabdu — Admin qofa!');
+    window.location.href = 'kakuu_dashboard.html';
     return;
   }
 
   await loadStats();
   await loadContributors();
 };
+
+// ── WRITES ──
+// With RLS, a blocked update/delete returns no error and no rows — so ask for
+// the changed rows back and treat "nothing changed" as "not allowed".
+async function adminWrite(query) {
+  const { data, error } = await query.select('id');
+  if (error) return error.message;
+  if (!data || data.length === 0) return 'Mirga hin qabdu ykn session dhumateera — irra deebi\'ii login godhi.';
+  return null;
+}
 
 // ── TABS ──
 function switchTab(tab) {
@@ -393,17 +384,17 @@ async function loadContributors() {
 
 async function approveContributor(id) {
   if (!supabaseClient) return;
-  const { error } = await supabaseClient.from('authors').update({ is_approved: true }).eq('id', id);
+  const error = await adminWrite(supabaseClient.from('authors').update({ is_approved: true }).eq('id', id));
   if (!error) { alert('✅ Contributor approved!'); await loadContributors(); await loadStats(); }
-  else alert('❌ Rakkoo: ' + error.message);
+  else alert('❌ Rakkoo: ' + error);
 }
 
 async function rejectContributor(id) {
   if (!supabaseClient) return;
   if (!confirm('Contributor kana reject/kaasuu barbaadda?')) return;
-  const { error } = await supabaseClient.from('authors').delete().eq('id', id);
+  const error = await adminWrite(supabaseClient.from('authors').delete().eq('id', id));
   if (!error) { alert('✅ Contributor haqame!'); await loadContributors(); await loadStats(); }
-  else alert('❌ Rakkoo: ' + error.message);
+  else alert('❌ Rakkoo: ' + error);
 }
 
 // ── LESSONS ──
@@ -486,17 +477,17 @@ async function rejectLessonFromModal() {
 
 async function approveLesson(id) {
   if (!supabaseClient) return;
-  const { error } = await supabaseClient.from('lessons').update({ status: 'approved' }).eq('id', id);
+  const error = await adminWrite(supabaseClient.from('lessons').update({ status: 'approved' }).eq('id', id));
   if (!error) { alert('✅ Lesson approved — guyyaa isaa irratti live ta\'a!'); await refreshLessonViews(); await loadStats(); }
-  else alert('❌ Rakkoo: ' + error.message);
+  else alert('❌ Rakkoo: ' + error);
 }
 
 async function rejectLesson(id) {
   if (!supabaseClient) return;
   if (!confirm('Lesson kana reject gochuu barbaadda?')) return;
-  const { error } = await supabaseClient.from('lessons').update({ status: 'rejected' }).eq('id', id);
+  const error = await adminWrite(supabaseClient.from('lessons').update({ status: 'rejected' }).eq('id', id));
   if (!error) { alert('✅ Lesson rejected!'); await refreshLessonViews(); await loadStats(); }
-  else alert('❌ Rakkoo: ' + error.message);
+  else alert('❌ Rakkoo: ' + error);
 }
 // ── CONTENT CALENDAR ──
 // Today's date in Ethiopia (EAT, UTC+3) — lessons go live at midnight EAT.
@@ -568,8 +559,8 @@ function renderCalendar(dated, undated) {
 async function saveLessonDate() {
   if (!supabaseClient || !currentLesson) return;
   const value = document.getElementById('modal-publish-date').value || null;
-  const { error } = await supabaseClient.from('lessons').update({ publish_date: value }).eq('id', currentLesson.id);
-  if (error) { alert('❌ Rakkoo: ' + error.message); return; }
+  const error = await adminWrite(supabaseClient.from('lessons').update({ publish_date: value }).eq('id', currentLesson.id));
+  if (error) { alert('❌ Rakkoo: ' + error); return; }
   currentLesson.publish_date = value;
   alert(value ? `✅ Guyyaan ${fmtDate(value)} olkaa'ame!` : '✅ Guyyaan haqame.');
   closeModal();
