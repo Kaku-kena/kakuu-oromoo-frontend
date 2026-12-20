@@ -210,6 +210,12 @@
             <input class="form-input" type="number" id="lesson-duration" value="30" min="5" max="120"/>
             <div class="form-hint">Barnoota kana barachuuf daqiiqaa meeqa fudhata?</div>
           </div>
+
+          <div class="form-group">
+            <label class="form-label">📅 Guyyaa Itti Maxxanfamu / Publish Date *</label>
+            <input class="form-input" type="date" id="lesson-publish-date"/>
+            <div class="form-hint" id="publish-date-hint">Barnoonni guyyaa kana halkan walakkaa (EAT) irraa kaasee barattootaaf mul'ata — admin approve erga godhee booda.</div>
+          </div>
         </div>
 
         <!-- Quiz Questions -->
@@ -350,7 +356,39 @@ let authorData = null;
 sdkScript.onload = async () => {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   await loadUser();
+  await suggestPublishDate();
 };
+
+// Today's date in Ethiopia (EAT, UTC+3) as YYYY-MM-DD — lessons go live at midnight EAT.
+function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
+
+function addDays(iso, n){ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+
+// Pre-fill the publish date with the first day from tomorrow that has no lesson yet.
+async function suggestPublishDate() {
+  const input = document.getElementById('lesson-publish-date');
+  if (!input) return;
+  const tomorrow = addDays(todayEAT(), 1);
+  input.min = todayEAT();
+  let taken = new Set();
+  if (supabaseClient) {
+    const { data } = await supabaseClient
+      .from('lessons')
+      .select('publish_date')
+      .gte('publish_date', tomorrow)
+      .neq('status', 'rejected');
+    taken = new Set((data || []).map(r => r.publish_date));
+  }
+  let d = tomorrow;
+  while (taken.has(d)) d = addDays(d, 1);
+  input.value = d;
+}
+
+function formatDate(iso){
+  if (!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
 
 async function loadUser() {
   const userJson = localStorage.getItem('kakuu_user');
@@ -411,6 +449,7 @@ async function loadMyLessons() {
   document.getElementById('my-lessons-list').innerHTML = data.map(lesson => `
     <div class="lesson-item">
       <div class="lesson-item-title">${lesson.title}</div>
+      ${lesson.publish_date ? `<div class="lesson-item-status" style="color:var(--muted)">📅 ${formatDate(lesson.publish_date)}</div>` : ''}
       <div class="lesson-item-status ${lesson.status}">
         ${lesson.status === 'pending' ? '⏳ Approve eegaa' : lesson.status === 'approved' ? '✅ Live!' : '❌ Rejected'}
       </div>
@@ -426,10 +465,16 @@ async function submitLesson() {
   const content = document.getElementById('lesson-content').value.trim();
   const contentEn = document.getElementById('lesson-content-en').value.trim();
   const duration = parseInt(document.getElementById('lesson-duration').value) || 30;
+  const publishDate = document.getElementById('lesson-publish-date').value;
   const btn = document.getElementById('submit-btn');
 
-  if (!title || !subject || !content) {
-    showMessage('⚠️ Maaloo, mata-duree, kutaa fi barnoota guuti.', true);
+  if (!title || !subject || !content || !publishDate) {
+    showMessage('⚠️ Maaloo, mata-duree, kutaa, barnoota fi guyyaa guuti.', true);
+    return;
+  }
+
+  if (publishDate < todayEAT()) {
+    showMessage('⚠️ Guyyaan darbe filatamuu hin danda\'u — har\'a ykn guyyaa dhufu filadhu.', true);
     return;
   }
 
@@ -453,6 +498,7 @@ async function submitLesson() {
       level,
       duration_minutes: duration,
       author_id: authorData.id,
+      publish_date: publishDate,
       status: 'pending'
     }])
     .select()
@@ -494,7 +540,7 @@ async function submitLesson() {
     await supabaseClient.from('quiz_questions').insert(questions);
   }
 
-  showMessage(`✅ Lesson "${title}" milkaa'inaan submit godhe! Admin approve godhe booda live ta'a.`, false);
+  showMessage(`✅ Lesson "${title}" milkaa'inaan submit godhe! Admin approve godhe booda ${formatDate(publishDate)} irratti live ta'a.`, false);
   btn.textContent = '✅ Submit Ta\'e!';
 
   // Clear form
@@ -506,6 +552,7 @@ async function submitLesson() {
     btn.textContent = '📤 Lesson Submit Godhi →';
     btn.disabled = false;
     loadMyLessons();
+    suggestPublishDate();
   }, 3000);
 }
 

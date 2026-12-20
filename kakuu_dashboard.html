@@ -445,6 +445,15 @@
         </div>
       </div>
 
+      <!-- ══ BARNOOTA HAR'AA — Today's scheduled lesson ══ -->
+      <div id="today-lesson" style="display:none;margin-bottom:24px;cursor:pointer;background:linear-gradient(135deg,var(--green),#0e3d22);border-radius:18px;padding:22px 26px;color:#fff;box-shadow:var(--shadow);transition:transform 0.2s;"
+           onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;">📅 <span id="today-label">Barnoota Har'aa</span> · <span id="today-date"></span></div>
+        <div id="today-title" style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;margin:8px 0 6px;"></div>
+        <div id="today-meta" style="font-size:0.82rem;opacity:0.85;"></div>
+        <div style="margin-top:14px;display:inline-block;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.35);border-radius:30px;padding:8px 20px;font-size:0.85rem;font-weight:600;" id="today-btn">Amma Baradhu →</div>
+      </div>
+
       <!-- Subjects -->
       <div class="card-title" style="margin-bottom:16px">📚 <span data-i18n="subj_continue">Itti Fufi — Kutaalee</span></div>
       <div class="subjects-grid">
@@ -1040,8 +1049,34 @@ document.head.appendChild(dbScript);
 
 dbScript.onload = async () => {
   const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  await loadDbLessons(supabase);
+  await Promise.all([loadTodayLesson(supabase).catch(() => {}), loadDbLessons(supabase)]);
 };
+
+// Today's date in Ethiopia (EAT, UTC+3) as YYYY-MM-DD — lessons go live at midnight EAT.
+function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
+
+async function loadTodayLesson(supabase) {
+  const today = todayEAT();
+  const { data } = await supabase
+    .from('lessons')
+    .select('*, authors(name)')
+    .eq('status', 'approved')
+    .eq('publish_date', today)
+    .order('created_at', { ascending: true })
+    .limit(1);
+  const lesson = data && data[0];
+  if (!lesson) return;
+  const en = (localStorage.getItem('kakuu_lang') || 'om') === 'en';
+  const [y,m,d] = today.split('-');
+  document.getElementById('today-label').textContent = en ? "Today's Lesson" : "Barnoota Har'aa";
+  document.getElementById('today-btn').textContent = en ? 'Start Learning →' : 'Amma Baradhu →';
+  document.getElementById('today-date').textContent = `${d}/${m}/${y}`;
+  document.getElementById('today-title').textContent = (en && lesson.title_en) ? lesson.title_en : lesson.title;
+  document.getElementById('today-meta').textContent = `✍️ ${lesson.authors?.name || 'Kakuu Oromoo'} · ⏱ ${lesson.duration_minutes || 30} ${en ? 'min' : 'daqiiqaa'} · 📊 ${lesson.level || 'Jalqabaa'}`;
+  const card = document.getElementById('today-lesson');
+  card.onclick = () => { window.location.href = 'kakuu_lesson.html?id=' + lesson.id; };
+  card.style.display = 'block';
+}
 
 async function loadDbLessons(supabase) {
   try {
@@ -1049,6 +1084,8 @@ async function loadDbLessons(supabase) {
       .from('lessons')
       .select('*, authors(name)')
       .eq('status', 'approved')
+      .or(`publish_date.is.null,publish_date.lte.${todayEAT()}`)
+      .order('publish_date', { ascending: false, nullsFirst: false })
       .order('created_at', { ascending: false })
       .limit(10);
 

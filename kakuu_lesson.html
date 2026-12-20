@@ -252,6 +252,9 @@ sdkScript.onload = async () => {
   await loadLesson(supabase, lessonId);
 };
 
+// Today's date in Ethiopia (EAT, UTC+3) as YYYY-MM-DD — lessons go live at midnight EAT.
+function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
+
 async function loadLesson(supabase, id) {
   // Load lesson
   const { data: lesson, error } = await supabase
@@ -259,6 +262,7 @@ async function loadLesson(supabase, id) {
     .select('*, authors(name)')
     .eq('id', id)
     .eq('status', 'approved')
+    .or(`publish_date.is.null,publish_date.lte.${todayEAT()}`)
     .single();
 
   if (error || !lesson) { showError(); return; }

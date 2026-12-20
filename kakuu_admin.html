@@ -79,6 +79,31 @@
     .modal-content{font-size:0.9rem;color:var(--mid);line-height:1.7;margin-bottom:20px;white-space:pre-wrap;}
     .modal-actions{display:flex;gap:12px;}
     .btn-close{background:transparent;color:var(--muted);border:1.5px solid rgba(0,0,0,0.1);padding:10px 24px;border-radius:30px;font-family:inherit;font-size:0.9rem;font-weight:600;cursor:pointer;}
+    /* Content calendar */
+    .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+    .cal-month{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--dark);}
+    .cal-nav{display:flex;gap:8px;}
+    .cal-nav button{background:var(--card);border:1.5px solid rgba(0,0,0,0.1);border-radius:20px;padding:6px 14px;font-family:inherit;font-size:0.82rem;cursor:pointer;}
+    .cal-legend{display:flex;gap:14px;font-size:0.75rem;color:var(--muted);flex-wrap:wrap;}
+    .cal-legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c);}
+    .cal-summary{font-size:0.82rem;color:var(--mid);margin-bottom:12px;}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+    .cal-dow{font-size:0.7rem;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:0.06em;}
+    .cal-day{background:var(--card);border-radius:10px;min-height:92px;padding:6px;border:1.5px solid rgba(0,0,0,0.05);display:flex;flex-direction:column;gap:4px;}
+    .cal-day.out{opacity:0.35;}
+    .cal-day.today{border-color:var(--green);box-shadow:0 0 0 2px rgba(26,107,60,0.15);}
+    .cal-day.gap{background:repeating-linear-gradient(45deg,#fff,#fff 6px,rgba(192,57,43,0.05) 6px,rgba(192,57,43,0.05) 12px);border-color:rgba(192,57,43,0.25);}
+    .cal-num{font-size:0.75rem;font-weight:700;color:var(--mid);}
+    .cal-gap{font-size:0.65rem;color:var(--red);font-weight:600;}
+    .cal-lesson{font-size:0.7rem;line-height:1.25;padding:3px 6px;border-radius:6px;cursor:pointer;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .cal-lesson.approved{background:var(--green);}
+    .cal-lesson.pending{background:var(--gold);}
+    .cal-unscheduled{margin-top:20px;}
+    .cal-unscheduled h4{font-size:0.85rem;color:var(--dark);margin-bottom:8px;}
+    .cal-unscheduled .cal-lesson{display:inline-block;margin:0 6px 6px 0;max-width:260px;}
+    .modal-date{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:0.85rem;color:var(--mid);flex-wrap:wrap;}
+    .modal-date input{padding:6px 10px;border-radius:8px;border:1.5px solid rgba(0,0,0,0.15);font-family:inherit;}
+    .modal-date button{background:var(--green);color:#fff;border:none;padding:7px 14px;border-radius:20px;font-family:inherit;font-size:0.8rem;font-weight:600;cursor:pointer;}
   </style>
 </head>
 <body>
@@ -139,6 +164,7 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('contributors')" id="tab-contributors">👥 Contributors</button>
       <button class="tab-btn" onclick="switchTab('lessons')" id="tab-lessons">📚 Lessons</button>
+      <button class="tab-btn" onclick="switchTab('calendar')" id="tab-calendar">📅 Calendar</button>
       <button class="tab-btn" onclick="switchTab('users')" id="tab-users">👤 Users</button>
     </div>
 
@@ -176,12 +202,34 @@
             <th>Mata-duree</th>
             <th>Kutaa</th>
             <th>Sadarkaa</th>
+            <th>📅 Guyyaa</th>
             <th>Haala</th>
             <th>Tarkaanfii</th>
           </tr>
         </thead>
         <tbody id="lessons-tbody"></tbody>
       </table>
+    </div>
+
+    <!-- Calendar Tab -->
+    <div class="tab-content" id="content-calendar">
+      <div class="cal-head">
+        <div class="cal-month" id="cal-month"></div>
+        <div class="cal-legend">
+          <span style="--c:var(--green)">Approved (live on its day)</span>
+          <span style="--c:var(--gold)">Eegaa / Pending</span>
+          <span style="--c:rgba(192,57,43,0.35)">Lesson hin jiru / No lesson</span>
+        </div>
+        <div class="cal-nav">
+          <button onclick="calShift(-1)">← Ji'a darbe</button>
+          <button onclick="calGoToday()">Har'a</button>
+          <button onclick="calShift(1)">Ji'a itti aanu →</button>
+        </div>
+      </div>
+      <div class="cal-summary" id="cal-summary"></div>
+      <div class="loading" id="cal-loading">⏳ Loading...</div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-unscheduled" id="cal-unscheduled"></div>
     </div>
 
     <!-- Users Tab -->
@@ -206,6 +254,11 @@
     <div style="margin-bottom:12px;">
       <span class="status" id="modal-lesson-status"></span>
       <span style="font-size:0.8rem;color:var(--muted);margin-left:10px;" id="modal-lesson-subject"></span>
+    </div>
+    <div class="modal-date">
+      📅 Guyyaa itti maxxanfamu:
+      <input type="date" id="modal-publish-date"/>
+      <button onclick="saveLessonDate()">Olkaa'i</button>
     </div>
     <div class="modal-content" id="modal-lesson-content"></div>
     <div class="modal-actions">
@@ -281,6 +334,7 @@ function switchTab(tab) {
 
   if (tab === 'contributors') loadContributors();
   if (tab === 'lessons') loadLessons();
+  if (tab === 'calendar') loadCalendar();
 }
 
 // ── STATS ──
@@ -381,6 +435,7 @@ async function loadLessons() {
       </td>
       <td>${subjectLabel(lesson.subject)}</td>
       <td>${lesson.level || 'jalqabaa'}</td>
+      <td>${lesson.publish_date ? fmtDate(lesson.publish_date) : '<span style="color:var(--muted)">—</span>'}</td>
       <td><span class="status ${lesson.status}">${statusLabel(lesson.status)}</span></td>
       <td>
         <div class="actions">
@@ -410,6 +465,7 @@ function viewLesson(lesson) {
   document.getElementById('modal-lesson-status').className = 'status ' + lesson.status;
   document.getElementById('modal-lesson-subject').textContent = subjectLabel(lesson.subject);
   document.getElementById('modal-lesson-content').textContent = lesson.content;
+  document.getElementById('modal-publish-date').value = lesson.publish_date || '';
   document.getElementById('modal-approve-btn').style.display = lesson.status !== 'approved' ? 'block' : 'none';
   document.getElementById('modal-reject-btn').style.display = lesson.status !== 'rejected' ? 'block' : 'none';
   document.getElementById('lesson-modal').classList.add('open');
@@ -431,7 +487,7 @@ async function rejectLessonFromModal() {
 async function approveLesson(id) {
   if (!supabaseClient) return;
   const { error } = await supabaseClient.from('lessons').update({ status: 'approved' }).eq('id', id);
-  if (!error) { alert('✅ Lesson approved — Live ta\'e!'); await loadLessons(); await loadStats(); }
+  if (!error) { alert('✅ Lesson approved — guyyaa isaa irratti live ta\'a!'); await refreshLessonViews(); await loadStats(); }
   else alert('❌ Rakkoo: ' + error.message);
 }
 
@@ -439,8 +495,90 @@ async function rejectLesson(id) {
   if (!supabaseClient) return;
   if (!confirm('Lesson kana reject gochuu barbaadda?')) return;
   const { error } = await supabaseClient.from('lessons').update({ status: 'rejected' }).eq('id', id);
-  if (!error) { alert('✅ Lesson rejected!'); await loadLessons(); await loadStats(); }
+  if (!error) { alert('✅ Lesson rejected!'); await refreshLessonViews(); await loadStats(); }
   else alert('❌ Rakkoo: ' + error.message);
+}
+// ── CONTENT CALENDAR ──
+// Today's date in Ethiopia (EAT, UTC+3) — lessons go live at midnight EAT.
+function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
+function fmtDate(iso){ const [y,m,d] = iso.split('-'); return `${d}/${m}/${y}`; }
+function isoOf(y, m, d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const MONTHS = ['Amajjii','Guraandhala','Bitootessa','Elba','Caamsaa','Waxabajjii','Adoolessa','Hagayya','Fuulbana','Onkoloolessa','Sadaasa','Muddee'];
+const DOW = ['Wix','Kib','Rob','Kam','Jim','San','Dil']; // Monday-first
+let calYear, calMonth, calLessons = [];
+(function(){ const t = todayEAT().split('-'); calYear = +t[0]; calMonth = +t[1] - 1; })();
+
+function calShift(n){ calMonth += n; if (calMonth < 0){ calMonth = 11; calYear--; } if (calMonth > 11){ calMonth = 0; calYear++; } loadCalendar(); }
+function calGoToday(){ const t = todayEAT().split('-'); calYear = +t[0]; calMonth = +t[1] - 1; loadCalendar(); }
+
+async function loadCalendar() {
+  if (!supabaseClient) return;
+  document.getElementById('cal-loading').style.display = 'block';
+  const first = isoOf(calYear, calMonth, 1);
+  const last = isoOf(calYear, calMonth, new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate());
+  const [{ data: dated }, { data: undated }] = await Promise.all([
+    supabaseClient.from('lessons').select('*, authors(name)').gte('publish_date', first).lte('publish_date', last).neq('status', 'rejected'),
+    supabaseClient.from('lessons').select('*, authors(name)').is('publish_date', null).eq('status', 'pending')
+  ]);
+  document.getElementById('cal-loading').style.display = 'none';
+  calLessons = [...(dated || []), ...(undated || [])];
+  renderCalendar(dated || [], undated || []);
+}
+
+function lessonChip(l){
+  const i = calLessons.indexOf(l);
+  return `<div class="cal-lesson ${l.status}" title="${esc(l.title)} — ${esc(l.authors?.name || '')}" onclick="viewLesson(calLessons[${i}])">${subjectLabel(l.subject).split(' ')[0]} ${esc(l.title)}</div>`;
+}
+
+function renderCalendar(dated, undated) {
+  const today = todayEAT();
+  document.getElementById('cal-month').textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const byDay = {};
+  dated.forEach(l => { (byDay[l.publish_date] = byDay[l.publish_date] || []).push(l); });
+
+  const daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
+  const lead = (new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay() + 6) % 7; // Monday-first offset
+  let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < lead; i++) html += '<div class="cal-day out"></div>';
+
+  let gaps = 0, planned = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = isoOf(calYear, calMonth, d);
+    const items = byDay[iso] || [];
+    const isGap = items.length === 0 && iso >= today;
+    if (isGap) gaps++;
+    if (items.length && iso >= today) planned++;
+    html += `<div class="cal-day${iso === today ? ' today' : ''}${isGap ? ' gap' : ''}">
+      <div class="cal-num">${d}</div>
+      ${items.map(lessonChip).join('')}
+      ${isGap ? '<div class="cal-gap">Lesson hin jiru</div>' : ''}
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  document.getElementById('cal-summary').textContent = gaps
+    ? `📌 Ji'a kana keessatti guyyaa ${planned} lesson qaba, guyyaa ${gaps} lesson hin qabu.`
+    : `✅ Guyyaa hundi lesson qaba!`;
+  document.getElementById('cal-unscheduled').innerHTML = undated.length
+    ? `<h4>⏳ Lessons guyyaa hin qabne (${undated.length}) — guyyaa itti kennuuf cuqaasi:</h4>${undated.map(lessonChip).join('')}`
+    : '';
+}
+
+async function saveLessonDate() {
+  if (!supabaseClient || !currentLesson) return;
+  const value = document.getElementById('modal-publish-date').value || null;
+  const { error } = await supabaseClient.from('lessons').update({ publish_date: value }).eq('id', currentLesson.id);
+  if (error) { alert('❌ Rakkoo: ' + error.message); return; }
+  currentLesson.publish_date = value;
+  alert(value ? `✅ Guyyaan ${fmtDate(value)} olkaa'ame!` : '✅ Guyyaan haqame.');
+  closeModal();
+  await refreshLessonViews();
+}
+
+async function refreshLessonViews() {
+  if (document.getElementById('content-lessons').classList.contains('active')) await loadLessons();
+  if (document.getElementById('content-calendar').classList.contains('active')) await loadCalendar();
 }
 </script>
 </body>

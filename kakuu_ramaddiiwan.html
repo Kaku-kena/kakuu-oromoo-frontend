@@ -136,6 +136,8 @@ sdkScript.onload = async () => {
     .from('lessons')
     .select('*, authors(name)')
     .eq('status', 'approved')
+    .or(`publish_date.is.null,publish_date.lte.${todayEAT()}`)
+    .order('publish_date', { ascending: false, nullsFirst: false })
     .order('created_at', { ascending: false });
 
   document.getElementById('lessons-loading').style.display = 'none';
@@ -148,6 +150,9 @@ sdkScript.onload = async () => {
   allLessons = data;
   renderLessons(allLessons);
 };
+
+// Today's date in Ethiopia (EAT, UTC+3) as YYYY-MM-DD — lessons go live at midnight EAT.
+function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
 
 function renderLessons(lessons) {
   const search = document.getElementById('search-input').value.toLowerCase();
