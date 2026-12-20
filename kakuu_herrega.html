@@ -295,6 +295,44 @@
             </div>
           </div>
 
+          <!-- Lesson 3: Herrega Guyyaa Guyyaa -->
+          <div class="card lesson-body lesson-pane" data-lesson="2" style="display:none">
+            <h2 data-h="0">Maallaqa (Money)</h2>
+            <p data-p="0">Maallaqni Itoophiyaa birrii dha. Birriin tokko saantima 100 qaba. Yeroo gabaa deemnu ida'uu fi hir'isuu fayyadamna.</p>
+            <div class="example-box">
+              <div class="ex-label">🛒 Fakkeenya / Example</div>
+              <p>Daabboo birrii 15 fi aannan birrii 25 bitte. Walumaagalatti: <strong>15 + 25 = 40</strong>.<br/>
+              Birrii 50 kennite. Jijjiirraa: <strong>50 − 40 = 10</strong> → birrii kudhan.</p>
+            </div>
+            <h2 data-h="1">Yeroo (Time)</h2>
+            <p data-p="1">Yeroo safaruuf sekondii, daqiiqaa, sa'aatii, guyyaa fi torbee fayyadamna.</p>
+            <ul>
+              <li><span class="key-word">Daqiiqaa 1</span> = sekondii 60</li>
+              <li><span class="key-word">Sa'aatii 1</span> = daqiiqaa 60</li>
+              <li><span class="key-word">Guyyaa 1</span> = sa'aatii 24</li>
+              <li><span class="key-word">Torbee 1</span> = guyyaa 7</li>
+            </ul>
+            <div class="example-box">
+              <div class="ex-label">⏰ Fakkeenya / Example</div>
+              <p>Barnoonni sa'aatii 2 fudhata. Daqiiqaa meeqa? <strong>2 × 60 = 120</strong> daqiiqaa.</p>
+            </div>
+            <h2 data-h="2">Safartuu (Measurement)</h2>
+            <p data-p="2">Dheerina, ulfaatina fi qabiyyee safaruuf safartuu adda addaa fayyadamna.</p>
+            <ul>
+              <li><span class="key-word">Meetira 1</span> = santimeetira 100</li>
+              <li><span class="key-word">Kiiloomeetira 1</span> = meetira 1000</li>
+              <li><span class="key-word">Kiiloogiraamii 1</span> = giraama 1000</li>
+              <li><span class="key-word">Liitira</span> — bishaan, aannan fi dhangala'aa safaruuf</li>
+            </ul>
+            <h2 data-h="3">Qooddachuu (Sharing / ÷)</h2>
+            <p data-p="3">Waan tokko namoota gidduutti qixxeetti qooddachuuf hiruu fayyadamna.</p>
+            <div class="example-box">
+              <div class="ex-label">🍊 Fakkeenya / Example</div>
+              <p>Burtukaana 20 namoota 4 gidduutti qixxeetti qoodi. Namni tokko meeqa argata?<br/>
+              <strong>20 ÷ 4 = 5</strong> → Shan.</p>
+            </div>
+          </div>
+
           <!-- Nav buttons -->
           <div class="lesson-nav">
             <button class="btn-back" onclick="window.location.href='kakuu_dashboard.html'">← Dashboard</button>
@@ -315,7 +353,7 @@
           <div class="card-title" id="ll-title">📚 Ramaddiiwan Kutaa Kanaa</div>
           <div class="ll-item active" data-go="0"><div class="ll-num">01</div><div class="ll-name" id="ll1">Lakkoofsa fi Ida'uu</div><div class="ll-done">▶</div></div>
           <div class="ll-item" data-go="1"><div class="ll-num">02</div><div class="ll-name" id="ll2">Hir'isuu fi Baay'isuu</div><div class="ll-done">▶</div></div>
-          <div class="ll-item"><div class="ll-num">03</div><div class="ll-name" id="ll3">Herrega Guyyaa Guyyaa</div><div class="ll-done">🔒</div></div>
+          <div class="ll-item" data-go="2"><div class="ll-num">03</div><div class="ll-name" id="ll3">Herrega Guyyaa Guyyaa</div><div class="ll-done">▶</div></div>
           <div class="ll-item"><div class="ll-num">04</div><div class="ll-name" id="ll4">Saayinsii: Uumama</div><div class="ll-done">🔒</div></div>
         </div>
 
@@ -380,6 +418,21 @@ const T = {
           {text:'Shan (5) × Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Digdamii shan (25)','Soddoma (30)'], ans:2, exp:'5 × 5 = 25 = Digdamii shan.'},
           {text:'Caaltuun burtukaana 12 qabdi, 5 kennite. Meeqa hafte?', opts:['Saddeet (8)','Torba (7)','Ja\'a (6)','Kudha torba (17)'], ans:1, exp:'12 − 5 = 7 = Torba.'}
         ]
+      },
+      {
+        bc_lesson:'Herrega Guyyaa Guyyaa', main_title:'Herrega Guyyaa Guyyaa',
+        main_desc:'Herrega jireenya guyyaa guyyaa keessatti fayyadami — maallaqa, yeroo, safartuu fi qooddachuu!',
+        tag1:'⏱ Daqiiqaa 35', tag2:'📊 Sadarkaa Gidduu', vid:'Herrega Guyyaa Guyyaa — Viidiyoo Barnoota', dur:'⏱ Daqiiqaa 18:00',
+        heads:['Maallaqa (Money)','Yeroo (Time)','Safartuu (Measurement)','Qooddachuu (Sharing / ÷)'],
+        paras:['Maallaqni Itoophiyaa birrii dha. Birriin tokko saantima 100 qaba. Yeroo gabaa deemnu ida\'uu fi hir\'isuu fayyadamna.','Yeroo safaruuf sekondii, daqiiqaa, sa\'aatii, guyyaa fi torbee fayyadamna.','Dheerina, ulfaatina fi qabiyyee safaruuf safartuu adda addaa fayyadamna.','Waan tokko namoota gidduutti qixxeetti qooddachuuf hiruu fayyadamna.'],
+        qc_sub:'Herrega guyyaa guyyaa baratte — beekumsa kee mirkaneessi!',
+        questions:[
+          {text:'Birriin tokko saantima meeqa qaba?', opts:['10','50','100','1000'], ans:2, exp:'Birrii 1 = saantima 100.'},
+          {text:'Daabboo birrii 15 fi aannan birrii 25 bitte, birrii 50 kennite. Jijjiirraa meeqa argatta?', opts:['Birrii 5','Birrii 10','Birrii 15','Birrii 40'], ans:1, exp:'15 + 25 = 40; 50 − 40 = 10.'},
+          {text:'Sa\'aatii 2 daqiiqaa meeqa?', opts:['60','100','120','200'], ans:2, exp:'2 × 60 = 120 daqiiqaa.'},
+          {text:'Torbee tokko keessa guyyaa meeqatu jira?', opts:['5','6','7','10'], ans:2, exp:'Torbee 1 = guyyaa 7.'},
+          {text:'Burtukaana 20 namoota 4 gidduutti qixxeetti qoodde. Namni tokko meeqa argata?', opts:['Afur (4)','Shan (5)','Ja\'a (6)','Kudhan (10)'], ans:1, exp:'20 ÷ 4 = 5 = Shan.'}
+        ]
       }
     ]
   },
@@ -423,6 +476,21 @@ const T = {
           {text:'Multiplication is the same as…', opts:['Repeated addition','Subtraction','Division','Counting only'], ans:0, exp:'Multiplication is repeated addition: 3 × 4 = 4 + 4 + 4.'},
           {text:'Shan (5) × Shan (5) = ?', opts:['Kudhan (10)','Digdama (20)','Digdamii shan (25)','Soddoma (30)'], ans:2, exp:'5 × 5 = 25 = Digdamii shan.'},
           {text:'Caaltuu has 12 oranges and gives away 5. How many are left?', opts:['Saddeet (8)','Torba (7)','Ja\'a (6)','Kudha torba (17)'], ans:1, exp:'12 − 5 = 7 = Torba.'}
+        ]
+      },
+      {
+        bc_lesson:'Everyday Math', main_title:'Everyday Math',
+        main_desc:'Use math in everyday life — money, time, measurement and sharing!',
+        tag1:'⏱ 35 minutes', tag2:'📊 Intermediate', vid:'Everyday Math — Video Lesson', dur:'⏱ 18:00 minutes',
+        heads:['Money (Maallaqa)','Time (Yeroo)','Measurement (Safartuu)','Sharing (Qooddachuu / ÷)'],
+        paras:['Ethiopia\'s currency is the birr. One birr has 100 santim. When we go to the market we use addition and subtraction.','To measure time we use seconds, minutes, hours, days and weeks.','We use different units to measure length, weight and volume.','To share something equally between people, we use division.'],
+        qc_sub:'You\'ve learned everyday math — test your knowledge!',
+        questions:[
+          {text:'How many santim are in one birr?', opts:['10','50','100','1000'], ans:2, exp:'1 birr = 100 santim.'},
+          {text:'You buy bread for 15 birr and milk for 25 birr, and pay with 50 birr. How much change do you get?', opts:['5 birr','10 birr','15 birr','40 birr'], ans:1, exp:'15 + 25 = 40; 50 − 40 = 10.'},
+          {text:'How many minutes are in 2 hours?', opts:['60','100','120','200'], ans:2, exp:'2 × 60 = 120 minutes.'},
+          {text:'How many days are in one week?', opts:['5','6','7','10'], ans:2, exp:'1 week = 7 days.'},
+          {text:'20 oranges are shared equally between 4 people. How many does each person get?', opts:['Afur (4)','Shan (5)','Ja\'a (6)','Kudhan (10)'], ans:1, exp:'20 ÷ 4 = 5 = Shan.'}
         ]
       }
     ]
