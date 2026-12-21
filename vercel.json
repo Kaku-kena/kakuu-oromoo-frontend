@@ -2,7 +2,34 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{"type": "host", "value": "www.kakuuoromoo.com"}],
+      "has": [
+        {
+          "type": "host",
+          "value": "kakuuoromoo.online"
+        }
+      ],
+      "destination": "https://kakuuoromoo.com/live",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kakuuoromoo.online"
+        }
+      ],
+      "destination": "https://kakuuoromoo.com/live",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kakuuoromoo.com"
+        }
+      ],
       "destination": "https://kakuuoromoo.com/$1",
       "permanent": true
     },
@@ -18,6 +45,13 @@
     }
   ],
   "rewrites": [
-    { "source": "/admin", "destination": "/kakuu_admin.html" }
+    {
+      "source": "/admin",
+      "destination": "/kakuu_admin.html"
+    },
+    {
+      "source": "/live",
+      "destination": "/kakuu_live.html"
+    }
   ]
 }

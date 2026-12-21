@@ -40,6 +40,15 @@
 
     /* Stats */
     .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px;}
+    .live-form{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:20px;display:flex;flex-direction:column;gap:12px;}
+    .live-form-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;}
+    .live-form label{display:flex;flex-direction:column;gap:4px;font-size:0.8rem;font-weight:600;color:var(--mid);flex:1;}
+    .live-form small{font-weight:400;color:var(--muted);}
+    .live-form input,.live-form select,.live-form textarea{font-family:inherit;font-size:0.9rem;padding:9px 12px;border:1.5px solid rgba(0,0,0,0.12);border-radius:10px;background:#fff;color:var(--dark);}
+    .live-row{display:flex;gap:12px;flex-wrap:wrap;}
+    .live-form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    .live-msg{font-size:0.85rem;font-weight:600;}
+    .live-past td{opacity:0.5;}
     .metric-note{font-size:0.75rem;color:var(--muted);margin-top:4px;line-height:1.5;}
     .stat-card{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);border-top:4px solid var(--accent,var(--green));}
     .stat-icon{font-size:1.6rem;margin-bottom:10px;}
@@ -177,6 +186,7 @@
       <button class="tab-btn" onclick="switchTab('calendar')" id="tab-calendar">📅 Calendar</button>
       <button class="tab-btn" onclick="switchTab('users')" id="tab-users">👤 Users</button>
       <button class="tab-btn" onclick="switchTab('metrics')" id="tab-metrics">📈 Lakkoofsa</button>
+      <button class="tab-btn" onclick="switchTab('live')" id="tab-live">🎥 Live</button>
     </div>
 
     <!-- Contributors Tab -->
@@ -294,6 +304,44 @@
       </div>
     </div>
 
+    <!-- Live Classes Tab (supabase/005_live_classes.sql) — shown publicly at /live -->
+    <div class="tab-content" id="content-live">
+      <form class="live-form" id="live-form" onsubmit="saveLiveClass(event)">
+        <div class="live-form-title" id="live-form-title">➕ Kutaa Live Haaraa</div>
+        <input type="hidden" id="live-id"/>
+        <label>Mata-duree (Afaan Oromoo) *<input id="live-title" required maxlength="200" placeholder="fkn. Seerluga Afaan Oromoo — Gaaffii fi Deebii"/></label>
+        <div class="live-row">
+          <label>Kutaa<select id="live-subject">
+            <option value="afaan">📝 Afaan fi Barreeffama</option>
+            <option value="herrega">🔢 Herrega fi Saayinsii</option>
+            <option value="seenaa">🏺 Seenaa fi Aadaa</option>
+            <option value="dandeettii">🛠️ Dandeettii Hojii</option>
+            <option value="biroo">📚 Biroo</option>
+          </select></label>
+          <label>Barsiisaa<input id="live-teacher" maxlength="120" placeholder="Maqaa barsiisaa"/></label>
+        </div>
+        <div class="live-row">
+          <label>Guyyaa *<input type="date" id="live-date" required/></label>
+          <label>Sa'aatii (EAT) *<input type="time" id="live-time" required/></label>
+          <label>Daqiiqaa *<input type="number" id="live-duration" min="5" max="600" value="60" required/></label>
+        </div>
+        <label>Liinkii Zoom / Google Meet * <small>(https:// irraa jalqaba)</small><input type="url" id="live-url" required pattern="https://.+" placeholder="https://meet.google.com/abc-defg-hij"/></label>
+        <label>Ibsa<textarea id="live-desc" maxlength="2000" rows="2" placeholder="Kutaa kana keessatti maal baratama?"></textarea></label>
+        <div class="live-form-actions">
+          <button type="submit" class="btn-approve" id="live-save-btn">💾 Olkaa'i</button>
+          <button type="button" class="btn-close" id="live-cancel-btn" style="display:none" onclick="resetLiveForm()">Dhiisi</button>
+          <span class="live-msg" id="live-msg"></span>
+        </div>
+      </form>
+      <div class="loading" id="live-loading">⏳ Loading...</div>
+      <div class="empty" id="live-empty" style="display:none"><div class="empty-icon">🎥</div><p id="live-empty-msg">Kutaan live hin jiru.</p></div>
+      <table class="data-table" id="live-table" style="display:none">
+        <thead><tr><th>Yeroo (EAT)</th><th>Kutaa</th><th>Barsiisaa</th><th>Liinkii</th><th></th></tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+      <p class="metric-note" style="margin-top:12px">Kutaaleen asitti dabalaman kallattiin <a href="/live" target="_blank">kakuuoromoo.com/live</a> irratti mul'atu. Liinkiin namoota hundaaf mul'ata.</p>
+    </div>
+
   </div>
 </div>
 
@@ -381,6 +429,110 @@ function switchTab(tab) {
   if (tab === 'lessons') loadLessons();
   if (tab === 'calendar') loadCalendar();
   if (tab === 'metrics') loadMetrics();
+  if (tab === 'live') loadLiveClasses();
+}
+
+// ── Live classes (supabase/005_live_classes.sql) ──
+let liveClasses = [];
+const LIVE_SUBJECTS = { afaan: '📝 Afaan', herrega: '🔢 Herrega', seenaa: '🏺 Seenaa', dandeettii: '🛠️ Dandeettii', biroo: '📚 Biroo' };
+function eatParts(iso) {
+  // Date and time of a class in Ethiopia time (UTC+3, no daylight saving).
+  const d = new Date(new Date(iso).getTime() + 3 * 3600e3).toISOString();
+  return { date: d.slice(0, 10), time: d.slice(11, 16) };
+}
+function liveMsg(text, ok) {
+  const m = document.getElementById('live-msg');
+  m.textContent = text; m.style.color = ok ? 'var(--green)' : 'var(--red)';
+}
+async function loadLiveClasses() {
+  if (!supabaseClient) return;
+  const $l = id => document.getElementById(id);
+  $l('live-loading').style.display = 'block'; $l('live-table').style.display = 'none'; $l('live-empty').style.display = 'none';
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  const { data, error } = await supabaseClient.from('live_classes').select('*').gte('starts_at', since).order('starts_at', { ascending: true });
+  $l('live-loading').style.display = 'none';
+  if (error) {
+    $l('live-empty-msg').textContent = /live_classes|schema cache/i.test(error.message)
+      ? 'Kutaan live hin qophoofne: supabase/005_live_classes.sql Supabase SQL Editor keessatti fiigsi.'
+      : '❌ ' + error.message;
+    $l('live-empty').style.display = 'block';
+    return;
+  }
+  liveClasses = data || [];
+  if (!liveClasses.length) { $l('live-empty-msg').textContent = 'Kutaan live hin jiru. Isa jalqabaa armaan olitti dabali.'; $l('live-empty').style.display = 'block'; return; }
+  const tbody = $l('live-rows'); tbody.replaceChildren();
+  const now = Date.now();
+  for (const c of liveClasses) {
+    const tr = document.createElement('tr');
+    if (new Date(c.starts_at).getTime() + c.duration_minutes * 60000 < now) tr.className = 'live-past';
+    const p = eatParts(c.starts_at);
+    const cells = [`${p.date} · ${p.time} (${c.duration_minutes}′)`, `${LIVE_SUBJECTS[c.subject] || ''} ${c.title}`, c.teacher || '–'];
+    for (const text of cells) { const td = document.createElement('td'); td.textContent = text; tr.append(td); }
+    const linkTd = document.createElement('td');
+    const a = document.createElement('a'); a.href = c.meeting_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = c.meeting_url.replace(/^https:\/\//, '').slice(0, 32); a.style.color = 'var(--green)';
+    linkTd.append(a); tr.append(linkTd);
+    const actTd = document.createElement('td'); actTd.style.whiteSpace = 'nowrap';
+    const edit = document.createElement('button'); edit.className = 'btn-view'; edit.textContent = '✏️ Gulaali'; edit.onclick = () => editLiveClass(c.id);
+    const del = document.createElement('button'); del.className = 'btn-reject'; del.textContent = '🗑 Haqi'; del.style.marginLeft = '6px'; del.onclick = () => deleteLiveClass(c.id);
+    actTd.append(edit, del); tr.append(actTd);
+    tbody.append(tr);
+  }
+  $l('live-table').style.display = 'table';
+}
+function editLiveClass(id) {
+  const c = liveClasses.find(x => x.id === id); if (!c) return;
+  const p = eatParts(c.starts_at);
+  document.getElementById('live-id').value = c.id;
+  document.getElementById('live-title').value = c.title;
+  document.getElementById('live-subject').value = c.subject || 'biroo';
+  document.getElementById('live-teacher').value = c.teacher || '';
+  document.getElementById('live-date').value = p.date;
+  document.getElementById('live-time').value = p.time;
+  document.getElementById('live-duration').value = c.duration_minutes;
+  document.getElementById('live-url').value = c.meeting_url;
+  document.getElementById('live-desc').value = c.description || '';
+  document.getElementById('live-form-title').textContent = '✏️ Kutaa Live Gulaali';
+  document.getElementById('live-cancel-btn').style.display = '';
+  liveMsg('', true);
+  document.getElementById('live-form').scrollIntoView({ behavior: 'smooth' });
+}
+function resetLiveForm() {
+  document.getElementById('live-form').reset();
+  document.getElementById('live-id').value = '';
+  document.getElementById('live-form-title').textContent = '➕ Kutaa Live Haaraa';
+  document.getElementById('live-cancel-btn').style.display = 'none';
+}
+async function saveLiveClass(ev) {
+  ev.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const url = v('live-url');
+  if (!/^https:\/\/[^\s<>"]+$/.test(url)) { liveMsg('⚠️ Liinkiin https:// irraa jalqabuu qaba.', false); return; }
+  const row = {
+    title: v('live-title'), subject: v('live-subject'), teacher: v('live-teacher') || null,
+    description: v('live-desc') || null, meeting_url: url,
+    duration_minutes: Number(v('live-duration')) || 60,
+    // The form's date and time are Ethiopia time (UTC+3).
+    starts_at: new Date(`${v('live-date')}T${v('live-time')}:00+03:00`).toISOString(),
+  };
+  const btn = document.getElementById('live-save-btn'); btn.disabled = true;
+  const id = v('live-id');
+  const error = await adminWrite(id
+    ? supabaseClient.from('live_classes').update(row).eq('id', id)
+    : supabaseClient.from('live_classes').insert(row));
+  btn.disabled = false;
+  if (error) { liveMsg('❌ ' + error, false); return; }
+  liveMsg(id ? '✅ Jijjiirameera.' : '✅ Dabalameera — /live irratti mul\'ata.', true);
+  resetLiveForm();
+  await loadLiveClasses();
+}
+async function deleteLiveClass(id) {
+  const c = liveClasses.find(x => x.id === id);
+  if (!confirm(`"${c ? c.title : ''}" haquu barbaaddaa? Deebi'ee hin argamu.`)) return;
+  const error = await adminWrite(supabaseClient.from('live_classes').delete().eq('id', id));
+  if (error) { liveMsg('❌ ' + error, false); return; }
+  liveMsg('🗑 Haqameera.', true);
+  await loadLiveClasses();
 }
 
 // ── Metrics (supabase/004_learning_metrics.sql) ──

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Barnoota Live — Kutaa Kallattii Afaan Oromootiin | Kakuu Oromoo</title>
+  <meta name="description" content="Barnoota live bilisaa Afaan Oromootiin: Zoom fi Google Meet irratti barsiisota waliin kallattiin baradhu. Sagantaa kutaa dhufan ilaali. Free live Oromo-language classes."/>
+  <link rel="canonical" href="https://kakuuoromoo.com/live"/>
+  <meta name="robots" content="index, follow"/>
+  <meta property="og:title" content="Barnoota Live — Kakuu Oromoo"/>
+  <meta property="og:description" content="Kutaalee live bilisaa Afaan Oromootiin — Zoom / Google Meet. Sagantaa ilaali, kallattiin makami."/>
+  <meta property="og:url" content="https://kakuuoromoo.com/live"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="om_ET"/>
+  <meta property="og:site_name" content="Kakuu Oromoo"/>
+  <meta name="twitter:card" content="summary"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--green:#1a6b3c;--green-light:#2e9d5e;--gold:#d4a017;--cream:#faf6ee;--dark:#0e1a14;--mid:#3a5244;--muted:#7a9585;--bg:#f3f6f4;--card:#fff;--shadow:0 4px 24px rgba(10,40,20,0.09);--red:#c0392b;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Source Serif 4',Georgia,serif;background:var(--bg);color:var(--dark);line-height:1.6;}
+    .top{background:var(--dark);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;color:#fff;text-decoration:none;white-space:nowrap;}
+    .logo span{color:var(--gold);}
+    .top-cta{background:var(--gold);color:var(--dark);text-decoration:none;font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:30px;white-space:nowrap;}
+    @media(max-width:400px){.top{padding:12px 14px;}.logo{font-size:1.05rem;}.top-cta{padding:7px 12px;font-size:0.8rem;}}
+    .wrap{max-width:860px;margin:0 auto;padding:24px 20px 60px;}
+    .hero{background:linear-gradient(135deg,var(--green),var(--dark));color:#fff;border-radius:20px;padding:30px;margin-bottom:26px;}
+    .hero h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin:6px 0;line-height:1.25;}
+    .hero p{opacity:0.9;}
+    .tz-note{font-size:0.8rem;opacity:0.75;margin-top:10px;}
+    h2.sec{font-family:'Playfair Display',serif;font-size:1.2rem;margin:26px 0 12px;}
+    .cls{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px;border-left:5px solid var(--c,var(--green));display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;}
+    @media(max-width:640px){.cls{grid-template-columns:1fr;gap:10px;}}
+    .when{text-align:center;background:var(--cream);border-radius:12px;padding:10px 6px;}
+    .when .d{font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+    .when .t{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;color:var(--dark);}
+    .when .z{font-size:0.68rem;color:var(--muted);}
+    .info h3{font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.3;}
+    .meta{font-size:0.82rem;color:var(--muted);margin-top:3px;}
+    .desc{font-size:0.9rem;color:var(--mid);margin-top:6px;}
+    .local{font-size:0.78rem;color:var(--mid);margin-top:4px;}
+    .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:150px;}
+    .btn{display:inline-block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:0.88rem;padding:10px 18px;border-radius:30px;font-family:inherit;}
+    .btn.alt{background:transparent;color:var(--green);border:2px solid var(--green);padding:8px 16px;font-size:0.8rem;}
+    .live-badge{display:inline-block;background:var(--red);color:#fff;font-size:0.7rem;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:4px;animation:pulse 1.6s infinite;}
+    @keyframes pulse{50%{opacity:0.55;}}
+    .is-live{box-shadow:0 0 0 2px var(--red),var(--shadow);}
+    .is-live .btn{background:var(--red);}
+    .empty,.loading{background:var(--card);border-radius:16px;padding:30px;text-align:center;color:var(--muted);box-shadow:var(--shadow);}
+    .cta{background:var(--dark);color:#fff;text-align:center;border-radius:16px;padding:26px;margin-top:28px;}
+    .cta h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:6px;}
+    .cta p{opacity:0.8;margin-bottom:12px;}
+    .cta .btn{background:var(--gold);color:var(--dark);}
+    footer{text-align:center;font-size:0.8rem;color:var(--muted);padding:20px;}
+    footer a{color:inherit;}
+  </style>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/kakuu-track.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">🌿 Kakuu <span>Oromoo</span></a>
+  <a class="top-cta" href="/#enroll">Bilisaan Galmaa'i</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div style="font-size:2.4rem">🎥</div>
+    <h1>Barnoota Live</h1>
+    <p>Barsiisota waliin kallattiin Zoom ykn Google Meet irratti baradhu. Kutaan hundi bilisaa dha — yeroo isaa irratti "Kutaa Seeni" tuqi.</p>
+    <p class="tz-note" id="tz-note">Yeroon sa'aatii Itoophiyaa (EAT) tiin kenname.</p>
+  </section>
+
+  <div id="now-list"></div>
+  <h2 class="sec">📅 Kutaalee Dhufan</h2>
+  <div id="upcoming-list"><div class="loading">⏳ Sagantaan fe'amaa jira…</div></div>
+
+  <section class="cta">
+    <h2>Barnoota Kee Itti Fufi</h2>
+    <p>Kutaa live gidduutti, ramaddiiwan fi quiz bilisaa irratti shaakali.</p>
+    <a class="btn" href="/#enroll">Bilisaan Galmaa'i →</a>
+    <a class="btn alt" href="/barnoota/" style="color:#fff;border-color:#fff;margin-left:8px">Barnoota Bilisaa</a>
+  </section>
+</main>
+<footer>© Kakuu Oromoo — Barnoota bilisaa Afaan Oromootiin · <a href="/">kakuuoromoo.com</a></footer>
+
+<script>
+const SUPABASE_URL = 'https://hfwaboxrnuckrxocishn.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhmd2Fib3hybnVja3J4b2Npc2huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzNjMyMTgsImV4cCI6MjA5NjkzOTIxOH0.IgoASUpxlVnIBH7Ncz88m2LUwMIHm-8vlKPShaXdPho';
+const EAT = 'Africa/Addis_Ababa';
+const SUBJECTS = {
+  afaan: ['📝 Afaan fi Barreeffama', '#1a6b3c'], herrega: ['🔢 Herrega fi Saayinsii', '#c0892a'],
+  seenaa: ['🏺 Seenaa fi Aadaa', '#7b3fa0'], dandeettii: ['🛠️ Dandeettii Hojii', '#1a7a8a'], biroo: ['📚 Biroo', '#3a5244'],
+};
+const MONTHS_OM = ['Amajjii','Guraandhala','Bitootessa','Ebla','Caamsaa','Waxabajjii','Adoolessa','Hagayya','Fuulbana','Onkoloolessa','Sadaasa','Muddee'];
+const DAYS_OM = ['Dilbata','Wiixata','Qibxata','Roobii','Kamiisa','Jimaata','Sanbata'];
+const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || EAT;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function parts(d, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).map(x => [x.type, x.value]));
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+  return { y: +p.year, m: +p.month, day: +p.day, wd, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` };
+}
+function dayLabel(d) {
+  const a = parts(d, EAT), now = parts(new Date(), EAT), tom = parts(new Date(Date.now() + 864e5), EAT);
+  if (a.y === now.y && a.m === now.m && a.day === now.day) return "Har'a";
+  if (a.y === tom.y && a.m === tom.m && a.day === tom.day) return 'Boru';
+  return `${DAYS_OM[a.wd]}, ${MONTHS_OM[a.m - 1]} ${a.day}`;
+}
+function calLink(c, start, end) {
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: `Kakuu Oromoo Live: ${c.title}`, dates: `${f(start)}/${f(end)}`, details: `${c.description || ''}\n\nKutaa seeni: ${c.meeting_url}\nhttps://kakuuoromoo.com/live`, location: c.meeting_url });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function card(c, live) {
+  const start = new Date(c.starts_at), end = new Date(start.getTime() + c.duration_minutes * 60000);
+  const [subjName, color] = SUBJECTS[c.subject] || SUBJECTS.biroo;
+  const box = el('article', 'cls' + (live ? ' is-live' : '')); box.style.setProperty('--c', color);
+
+  const when = el('div', 'when');
+  when.append(el('div', 'd', live ? 'Amma' : dayLabel(start)), el('div', 't', parts(start, EAT).time), el('div', 'z', 'EAT'));
+
+  const info = el('div', 'info');
+  if (live) info.append(el('span', 'live-badge', '● LIVE AMMA'));
+  info.append(el('h3', '', c.title));
+  const meta = [subjName, c.teacher && `👤 ${c.teacher}`, `⏱ Daqiiqaa ${c.duration_minutes}`].filter(Boolean).join(' · ');
+  info.append(el('div', 'meta', meta));
+  if (userTz !== EAT) {
+    const lp = parts(start, userTz);
+    info.append(el('div', 'local', `🌍 Yeroo kee (${userTz.split('/').pop().replace(/_/g, ' ')}): ${lp.day} ${MONTHS_OM[lp.m - 1]}, ${lp.time}`));
+  }
+  if (c.description) info.append(el('div', 'desc', c.description));
+
+  const acts = el('div', 'acts');
+  if (/^https:\/\/[^\s<>"]+$/.test(c.meeting_url)) {
+    const join = el('a', 'btn', live ? '▶ Amma Seeni' : 'Kutaa Seeni →');
+    join.href = c.meeting_url; join.target = '_blank'; join.rel = 'noopener noreferrer';
+    join.addEventListener('click', () => window.va && window.va('event', { name: 'live_join' }));
+    acts.append(join);
+  }
+  if (!live) {
+    const cal = el('a', 'btn alt', '📅 Kalaandarii itti dabali');
+    cal.href = calLink(c, start, end); cal.target = '_blank'; cal.rel = 'noopener noreferrer';
+    acts.append(cal);
+  }
+  box.append(when, info, acts);
+  return box;
+}
+function render(rows) {
+  const now = Date.now();
+  const live = [], upcoming = [];
+  for (const c of rows) {
+    const s = new Date(c.starts_at).getTime(), e = s + c.duration_minutes * 60000;
+    if (e <= now) continue;
+    // "Live" from 10 minutes before the start until the end.
+    (s - 10 * 60000 <= now ? live : upcoming).push(c);
+  }
+  const nowList = document.getElementById('now-list'), upList = document.getElementById('upcoming-list');
+  nowList.replaceChildren(); upList.replaceChildren();
+  if (live.length) { nowList.append(el('h2', 'sec', '🔴 Amma Live')); live.forEach(c => nowList.append(card(c, true))); }
+  if (upcoming.length) upcoming.forEach(c => upList.append(card(c, false)));
+  else upList.append(el('div', 'empty', "Ammaaf kutaan live sagantaa irra hin jiru. Dhiyootti deebi'ii ilaali!"));
+}
+async function load() {
+  if (userTz !== EAT) document.getElementById('tz-note').textContent = `Yeroon sa'aatii Itoophiyaa (EAT) fi yeroo naannoo keetiin (${userTz}) kenname.`;
+  try {
+    const since = new Date(Date.now() - 12 * 3600e3).toISOString();
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/live_classes?select=*&starts_at=gte.${encodeURIComponent(since)}&order=starts_at.asc&limit=50`,
+      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
+    if (!r.ok) throw new Error(r.status);
+    window.__classes = await r.json();
+    render(window.__classes);
+  } catch (e) {
+    document.getElementById('upcoming-list').replaceChildren(el('div', 'empty', "Sagantaan amma hin fe'amne. Booda irra deebi'ii yaali."));
+  }
+}
+load();
+// Move classes into "Live now" as their time comes, without a reload.
+setInterval(() => window.__classes && render(window.__classes), 60000);
+</script>
+</body>
+</html>
