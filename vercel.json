@@ -10,6 +10,14 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin",
+      "permanent": false
     }
+  ],
+  "rewrites": [
+    { "source": "/admin", "destination": "/kakuu_admin.html" }
   ]
 }
