@@ -1083,8 +1083,10 @@
           email: data.user.email,
           name: data.user.user_metadata?.full_name
         }));
+        // Came from the admin page (?next=admin): go back there; otherwise the dashboard.
+        const next = new URLSearchParams(location.search).get('next');
         setTimeout(() => {
-          window.location.href = 'kakuu_dashboard.html';
+          window.location.href = next === 'admin' ? '/admin' : 'kakuu_dashboard.html';
         }, 1200);
       }
     } catch (err) {
@@ -1093,6 +1095,13 @@
 
     btn.textContent = 'Seeni →';
     btn.disabled = false;
+  }
+
+  // Sent here from the admin page without a valid login: open the login form.
+  if (new URLSearchParams(location.search).get('next') === 'admin') {
+    switchAuthTab('login');
+    showAuthMessage('🔐 Fuula Admin banuuf dura seeni.', false);
+    document.getElementById('enroll').scrollIntoView();
   }
 </script>
 
