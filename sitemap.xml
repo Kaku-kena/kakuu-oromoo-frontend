@@ -9,4 +9,36 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Public sample lessons -->
+  <url>
+    <loc>https://kakuuoromoo.com/barnoota/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kakuuoromoo.com/barnoota/qubee-afaan-oromoo.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kakuuoromoo.com/barnoota/lakkoofsa-fi-idauu.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kakuuoromoo.com/barnoota/sirna-gadaa.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kakuuoromoo.com/barnoota/qonnaa-ammayyaa.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
