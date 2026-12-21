@@ -33,6 +33,7 @@
 
     /* Stats */
     .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px;}
+    .metric-note{font-size:0.75rem;color:var(--muted);margin-top:4px;line-height:1.5;}
     .stat-card{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);border-top:4px solid var(--accent,var(--green));}
     .stat-icon{font-size:1.6rem;margin-bottom:10px;}
     .stat-val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--dark);}
@@ -168,6 +169,7 @@
       <button class="tab-btn" onclick="switchTab('lessons')" id="tab-lessons">📚 Lessons</button>
       <button class="tab-btn" onclick="switchTab('calendar')" id="tab-calendar">📅 Calendar</button>
       <button class="tab-btn" onclick="switchTab('users')" id="tab-users">👤 Users</button>
+      <button class="tab-btn" onclick="switchTab('metrics')" id="tab-metrics">📈 Lakkoofsa</button>
     </div>
 
     <!-- Contributors Tab -->
@@ -243,6 +245,45 @@
         <a href="https://supabase.com/dashboard/project/hfwaboxrnuckrxocishn/auth/users" target="_blank" style="color:var(--green);font-weight:600;">
           → Supabase Auth Users bani
         </a>
+      </div>
+    </div>
+
+    <!-- Metrics Tab: weekly sign-ups, lessons finished, 7-day return -->
+    <div class="tab-content" id="content-metrics">
+      <div class="loading" id="metrics-loading">⏳ Loading...</div>
+      <div class="empty" id="metrics-error" style="display:none">
+        <div class="empty-icon">📈</div>
+        <p id="metrics-error-msg"></p>
+      </div>
+      <div id="metrics-body" style="display:none">
+        <div class="stats-row">
+          <div class="stat-card" style="--accent:var(--green)">
+            <div class="stat-icon">🆕</div>
+            <div class="stat-val" id="m-signups">–</div>
+            <div class="stat-label">Galmaa'ota torban kanaa</div>
+            <div class="metric-note" id="m-signups-note"></div>
+          </div>
+          <div class="stat-card" style="--accent:#7b3fa0">
+            <div class="stat-icon">📚</div>
+            <div class="stat-val" id="m-per-learner">–</div>
+            <div class="stat-label">Ramaddii xumurame / barataa (torban kana)</div>
+            <div class="metric-note" id="m-per-learner-note"></div>
+          </div>
+          <div class="stat-card" style="--accent:var(--gold)">
+            <div class="stat-icon">🔁</div>
+            <div class="stat-val" id="m-return">–</div>
+            <div class="stat-label">Guyyaa 7 booda kan deebi'an</div>
+            <div class="metric-note" id="m-return-note"></div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr>
+            <th>Torban (Wiixata)</th><th>Galmaa'ota</th><th>Barattoota seenan</th>
+            <th>Ramaddii xumurame</th><th>Ramaddii / barataa</th><th>Guyyaa 7 booda deebi'an</th>
+          </tr></thead>
+          <tbody id="metrics-rows"></tbody>
+        </table>
+        <p class="metric-note" style="margin-top:12px">Torbanoonni Wiixata irraa jalqabu (sa'aatii Itoophiyaa). "Guyyaa 7 booda deebi'an": galmaa'ota torban sanaa keessaa kan guyyaa 7 ykn isaa ol booda deebi'anii seenan. Torban sun guyyaa 7 guutuu darbuu qaba, kanaaf torbanoota haaraa irratti "–" mul'ata.</p>
       </div>
     </div>
 
@@ -328,6 +369,44 @@ function switchTab(tab) {
   if (tab === 'contributors') loadContributors();
   if (tab === 'lessons') loadLessons();
   if (tab === 'calendar') loadCalendar();
+  if (tab === 'metrics') loadMetrics();
+}
+
+// ── Metrics (supabase/004_learning_metrics.sql) ──
+async function loadMetrics() {
+  if (!supabaseClient) return;
+  const $m = id => document.getElementById(id);
+  $m('metrics-loading').style.display = 'block';
+  $m('metrics-error').style.display = 'none';
+  $m('metrics-body').style.display = 'none';
+  const { data, error } = await supabaseClient.rpc('kakuu_weekly_metrics', { weeks: 8 });
+  $m('metrics-loading').style.display = 'none';
+  if (error || !data) {
+    $m('metrics-error-msg').textContent = error && /function|schema cache/i.test(error.message)
+      ? 'Lakkoofsi hin qophoofne: supabase/004_learning_metrics.sql Supabase SQL Editor keessatti fiigsi.'
+      : '❌ ' + (error ? error.message : 'Data hin argamne');
+    $m('metrics-error').style.display = 'block';
+    return;
+  }
+  const dash = v => (v === null || v === undefined) ? '–' : v;
+  const fmtWeek = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const [thisWeek, lastWeek] = data;
+  $m('m-signups').textContent = thisWeek ? thisWeek.signups : 0;
+  $m('m-signups-note').textContent = lastWeek ? `Torban darbe: ${lastWeek.signups}` : '';
+  $m('m-per-learner').textContent = dash(thisWeek && thisWeek.lessons_per_learner);
+  $m('m-per-learner-note').textContent = thisWeek
+    ? `Ramaddii ${thisWeek.lessons_finished} · barattoota ${thisWeek.active_learners} seenan` : '';
+  const cohort = data.find(r => r.return_rate_7d_pct !== null);
+  $m('m-return').textContent = cohort ? cohort.return_rate_7d_pct + '%' : '–';
+  $m('m-return-note').textContent = cohort
+    ? `Galmaa'ota torban ${fmtWeek(cohort.week_start)}: ${cohort.cohort_returned_7d}/${cohort.signups}`
+    : "Torban guutuu tokko fi guyyaa 7 booda mul'ata";
+  $m('metrics-rows').innerHTML = data.map(r => `<tr>
+    <td>${fmtWeek(r.week_start)}</td><td>${r.signups}</td><td>${r.active_learners}</td>
+    <td>${r.lessons_finished}</td><td>${dash(r.lessons_per_learner)}</td>
+    <td>${r.return_rate_7d_pct === null ? '–' : `${r.return_rate_7d_pct}% (${r.cohort_returned_7d}/${r.signups})`}</td>
+  </tr>`).join('');
+  $m('metrics-body').style.display = 'block';
 }
 
 // ── STATS ──

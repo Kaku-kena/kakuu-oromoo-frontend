@@ -92,6 +92,7 @@
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/kakuu-track.js"></script>
 </head>
 <body>
 
@@ -382,6 +383,7 @@ function nextQ() {
 }
 
 function showResult() {
+  window.kakuuTrack&&kakuuTrack.lessonDone('db:'+lessonId,score,quizQuestions.length);
   const pct = Math.round((score / quizQuestions.length) * 100);
   let emoji, label;
   if (pct >= 80) { emoji = '🏆'; label = "Baay'ee Gaarii!"; }

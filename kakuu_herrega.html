@@ -120,6 +120,7 @@
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/kakuu-track.js"></script>
 </head>
 <body>
 
@@ -675,6 +676,7 @@ function nextQ(){
 }
 
 function showResult(){
+  window.kakuuTrack&&kakuuTrack.lessonDone('herrega:'+(currentLesson+1),score,L().questions.length);
   const t=T[currentLang];
   const n=L().questions.length;
   const pct=Math.round((score/n)*100);

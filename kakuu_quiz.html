@@ -182,6 +182,7 @@
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/kakuu-track.js"></script>
 </head>
 <body>
 
@@ -649,6 +650,7 @@ function nextQuestion() {
 // RESULTS
 // ══════════════════════════════════════
 function showResults() {
+  window.kakuuTrack&&kakuuTrack.lessonDone('quiz',correctCount,questions.length);
   clearInterval(timerInterval);
   showPage('result');
   const pct = Math.round((correctCount / questions.length) * 100);
