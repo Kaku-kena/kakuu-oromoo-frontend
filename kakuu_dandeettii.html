@@ -215,9 +215,8 @@
         <div class="lesson-list-card">
           <div class="card-title" id="ll-title">📚 Ramaddiiwan Kutaa Kanaa</div>
           <div class="ll-item active"><div class="ll-num">01</div><div class="ll-name" id="ll1">Qonnaa Ammayyaa</div><div class="ll-done">▶</div></div>
-          <div class="ll-item"><div class="ll-num">02</div><div class="ll-name" id="ll2">Daldala Salphaa</div><div class="ll-done">🔒</div></div>
-          <div class="ll-item"><div class="ll-num">03</div><div class="ll-name" id="ll3">Fayyaa Uummataa</div><div class="ll-done">🔒</div></div>
-          <div class="ll-item"><div class="ll-num">04</div><div class="ll-name" id="ll4">Teeknoloojii Salphaa</div><div class="ll-done">🔒</div></div>
+          <!-- Further lessons come from the database (subject 'dandeettii'), added from the Admin page. -->
+          <div id="db-lessons"><div class="ll-item" style="cursor:default;opacity:0.6"><div class="ll-num">…</div><div class="ll-name">Barnoota fidaa jira…</div></div></div>
         </div>
         <div class="quiz-card-side">
           <h4 id="qc-title">🧠 Quiz Qophaa'eera!</h4>
@@ -286,7 +285,7 @@ const T={
 let currentLang=localStorage.getItem('kakuu_lang')||'om';
 if(currentLang==='am')currentLang='om';
 let currentQ=0,score=0,answered=false;
-function setLang(lang){currentLang=lang;localStorage.setItem('kakuu_lang',lang);const t=T[lang];document.getElementById('topbar-title').textContent=t.topbar;document.getElementById('bc-subject').textContent=t.bc_subject;document.getElementById('bc-lesson').textContent=t.bc_lesson;document.getElementById('lesson-main-title').textContent=t.main_title;document.getElementById('lesson-main-desc').textContent=t.main_desc;document.getElementById('hero-tag1').textContent=t.tag1;document.getElementById('hero-tag2').textContent=t.tag2;document.getElementById('hero-tag3').textContent=t.tag3;document.getElementById('vid-title').textContent=t.vid;document.getElementById('lb-h1').textContent=t.lb_h1;document.getElementById('lb-h2').textContent=t.lb_h2;document.getElementById('lb-h3').textContent=t.lb_h3;document.getElementById('lb-h4').textContent=t.lb_h4;document.getElementById('lb-h5').textContent=t.lb_h5;document.getElementById('btn-quiz-lbl').textContent=t.btn_quiz;document.getElementById('ll-title').textContent=t.ll_title;document.getElementById('ll1').textContent=t.ll1;document.getElementById('ll2').textContent=t.ll2;document.getElementById('ll3').textContent=t.ll3;document.getElementById('ll4').textContent=t.ll4;document.getElementById('qc-title').textContent=t.qc_title;document.getElementById('qc-sub').textContent=t.qc_sub;document.getElementById('qc-btn').textContent=t.qc_btn;document.getElementById('prog-title').textContent=t.prog_title;document.getElementById('prog-sub').textContent=t.prog_sub;document.getElementById('prog-pct').textContent=t.prog_pct;document.querySelectorAll('.lp-btn').forEach((b,i)=>b.classList.toggle('active',['om','en'][i]===lang));}
+function setLang(lang){currentLang=lang;localStorage.setItem('kakuu_lang',lang);const t=T[lang];document.getElementById('topbar-title').textContent=t.topbar;document.getElementById('bc-subject').textContent=t.bc_subject;document.getElementById('bc-lesson').textContent=t.bc_lesson;document.getElementById('lesson-main-title').textContent=t.main_title;document.getElementById('lesson-main-desc').textContent=t.main_desc;document.getElementById('hero-tag1').textContent=t.tag1;document.getElementById('hero-tag2').textContent=t.tag2;document.getElementById('hero-tag3').textContent=t.tag3;document.getElementById('vid-title').textContent=t.vid;document.getElementById('lb-h1').textContent=t.lb_h1;document.getElementById('lb-h2').textContent=t.lb_h2;document.getElementById('lb-h3').textContent=t.lb_h3;document.getElementById('lb-h4').textContent=t.lb_h4;document.getElementById('lb-h5').textContent=t.lb_h5;document.getElementById('btn-quiz-lbl').textContent=t.btn_quiz;document.getElementById('ll-title').textContent=t.ll_title;document.getElementById('ll1').textContent=t.ll1;document.getElementById('qc-title').textContent=t.qc_title;document.getElementById('qc-sub').textContent=t.qc_sub;document.getElementById('qc-btn').textContent=t.qc_btn;document.getElementById('prog-title').textContent=t.prog_title;document.getElementById('prog-sub').textContent=t.prog_sub;document.getElementById('prog-pct').textContent=t.prog_pct;document.querySelectorAll('.lp-btn').forEach((b,i)=>b.classList.toggle('active',['om','en'][i]===lang));}
 function startQuiz(){currentQ=0;score=0;answered=false;document.getElementById('lesson-section').style.display='none';document.getElementById('quiz-section').classList.add('active');renderQ();}
 function renderQ(){const t=T[currentLang];const q=t.questions[currentQ];const isLast=currentQ===t.questions.length-1;document.getElementById('quiz-content').innerHTML=`<div class="q-card"><div class="q-num">${currentLang==='om'?'Gaaffii':'Question'} ${currentQ+1}/${t.questions.length}</div><div class="q-text">${q.text}</div><div class="options">${q.opts.map((o,i)=>`<button class="opt-btn" id="opt-${i}" onclick="answer(${i})"><div class="opt-letter">${['A','B','C','D'][i]}</div><span>${o}</span></button>`).join('')}</div><div id="feedback"></div></div><button class="btn-next-q" id="btn-next" style="display:none" onclick="nextQ()">${isLast?t.q_finish:t.q_next}</button>`;}
 function answer(idx){if(answered)return;answered=true;const t=T[currentLang];const q=t.questions[currentQ];const ok=idx===q.ans;if(ok)score++;document.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add('correct');if(i===idx&&!ok)b.classList.add('wrong');});document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'ok':'err'}">${ok?t.fb_correct:t.fb_wrong+'<strong>'+q.opts[q.ans]+'</strong>'}<br/><small>${q.exp}</small></div>`;document.getElementById('btn-next').style.display='block';}
@@ -294,6 +293,34 @@ function nextQ(){const t=T[currentLang];if(currentQ<t.questions.length-1){curren
 function showResult(){window.kakuuTrack&&kakuuTrack.lessonDone('dandeettii:1',score,T[currentLang].questions.length);const t=T[currentLang];const pct=Math.round((score/t.questions.length)*100);let emoji,label;if(pct>=80){emoji='🏆';label=t.result_excellent;}else if(pct>=60){emoji='⭐';label=t.result_good;}else{emoji='💪';label=t.result_try;}document.getElementById('quiz-content').innerHTML=`<div class="result-box"><div class="result-emoji">${emoji}</div><div class="result-score">${pct}%</div><div class="result-label">${label} — ${score}/${t.questions.length}</div><button class="btn-retry" onclick="startQuiz()">${t.btn_retry}</button><button class="btn-dashboard" onclick="window.location.href='kakuu_dashboard.html'">${t.btn_dashboard}</button></div>`;}
 (function(){const u=localStorage.getItem('kakuu_user');const tok=localStorage.getItem('kakuu_token');if(!u||!tok){window.location.href='index.html';return;}try{const user=JSON.parse(u);const name=user.name || 'Barataa';document.getElementById('sidebar-username').textContent=name;document.getElementById('sidebar-avatar').textContent=name.charAt(0).toUpperCase();}catch(e){window.location.href='index.html';}})();
 setLang(currentLang);
+
+// Load the subject's published lessons from Supabase and list them under lesson 01.
+(function loadDbLessons(){
+  const URL='https://hfwaboxrnuckrxocishn.supabase.co';
+  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhmd2Fib3hybnVja3J4b2Npc2huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzNjMyMTgsImV4cCI6MjA5NjkzOTIxOH0.IgoASUpxlVnIBH7Ncz88m2LUwMIHm-8vlKPShaXdPho';
+  const box=document.getElementById('db-lessons');
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today=new Date(Date.now()+3*60*60*1000).toISOString().slice(0,10); // EAT
+  const soon=()=>{box.innerHTML='<div class="ll-item" style="cursor:default;opacity:0.6"><div class="ll-num">🔒</div><div class="ll-name">'+(currentLang==='en'?'More lessons coming soon':"Barnoonni haaraan dhiyootti dhufu")+'</div></div>';};
+  const sdk=document.createElement('script');
+  sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  sdk.onerror=soon;
+  sdk.onload=async()=>{
+    try{
+      const sb=window.supabase.createClient(URL,KEY);
+      const {data,error}=await sb.from('lessons').select('id,title,title_en')
+        .eq('subject','dandeettii').eq('status','approved')
+        .or('publish_date.is.null,publish_date.lte.'+today)
+        .order('publish_date',{ascending:true,nullsFirst:true}).order('created_at',{ascending:true});
+      if(error||!data||!data.length){soon();return;}
+      box.innerHTML=data.map((l,i)=>{
+        const title=currentLang==='en'&&l.title_en?l.title_en:l.title;
+        return '<div class="ll-item" onclick="location.href=\'kakuu_lesson.html?id='+encodeURIComponent(l.id)+'\'"><div class="ll-num">'+String(i+2).padStart(2,'0')+'</div><div class="ll-name">'+esc(title)+'</div><div class="ll-done">▶</div></div>';
+      }).join('');
+    }catch(e){soon();}
+  };
+  document.head.appendChild(sdk);
+})();
 </script>
 </body>
 </html>
