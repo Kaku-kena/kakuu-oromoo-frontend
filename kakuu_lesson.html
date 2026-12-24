@@ -238,7 +238,7 @@ sdkScript.onload = async () => {
 
   try {
     const user = JSON.parse(userJson);
-    const name = user.name || user.email?.split('@')[0] || 'Barataa';
+    const name = user.name || 'Barataa';
     document.getElementById('sidebar-username').textContent = name;
     document.getElementById('sidebar-avatar').textContent = name.charAt(0).toUpperCase();
   } catch(e) { window.location.href = 'index.html'; return; }

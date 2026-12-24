@@ -728,7 +728,7 @@ showPage('intro');
   if (!userJson || !token) { window.location.href = 'index.html'; return; }
   try {
     const user = JSON.parse(userJson);
-    const displayName = user.name || user.email?.split('@')[0] || 'Barataa';
+    const displayName = user.name || 'Barataa';
     const firstName = displayName.split(' ')[0];
     const sidebarName = document.getElementById('sidebar-username');
     if (sidebarName) sidebarName.textContent = displayName;

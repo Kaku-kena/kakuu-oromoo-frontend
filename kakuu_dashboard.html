@@ -865,6 +865,8 @@ function setLang(lang) {
   const map = { om:0, en:1 };
   document.querySelectorAll('.lp-btn')[map[lang]]?.classList.add('active');
   document.body.style.fontFamily = "'Source Serif 4','Noto Sans Ethiopic',Georgia,serif";
+  const gn = document.getElementById('greeting-name');
+  if (gn && window.kakuuFirstName) gn.textContent = window.kakuuFirstName;
 }
 
 setLang(currentLang);
@@ -884,7 +886,7 @@ setLang(currentLang);
 
   try {
     const user = JSON.parse(userJson);
-    const displayName = user.name || user.email?.split('@')[0] || 'Barataa';
+    const displayName = user.name || 'Barataa';
     const firstName = displayName.split(' ')[0];
 
     // Update sidebar
@@ -892,8 +894,9 @@ setLang(currentLang);
     if (sidebarName) sidebarName.textContent = displayName;
 
     // Update greeting
+    window.kakuuFirstName = user.name ? firstName : '';
     const greetingName = document.getElementById('greeting-name');
-    if (greetingName) greetingName.textContent = firstName;
+    if (greetingName && user.name) greetingName.textContent = firstName;
 
     // Update avatar initial
     const avatar = document.getElementById('sidebar-avatar');

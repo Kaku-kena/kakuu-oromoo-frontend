@@ -160,7 +160,7 @@ sdkScript.onload = () => {
   const userJson = localStorage.getItem('kakuu_user');
   if (!userJson) { window.location.href = 'index.html'; return; }
   const user = JSON.parse(userJson);
-  const name = user.name || user.email?.split('@')[0] || 'Barataa';
+  const name = user.name || 'Barataa';
   document.getElementById('sidebar-username').textContent = name;
   document.getElementById('sidebar-avatar').textContent = name.charAt(0).toUpperCase();
 

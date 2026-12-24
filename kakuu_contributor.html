@@ -226,7 +226,7 @@ async function loadUser() {
 
   try {
     currentUser = JSON.parse(userJson);
-    const name = currentUser.name || currentUser.email?.split('@')[0] || 'Barataa';
+    const name = currentUser.name || 'Barataa';
     document.getElementById('sidebar-username').textContent = name;
     document.getElementById('sidebar-avatar').textContent = name.charAt(0).toUpperCase();
     document.getElementById('contributor-name').value = name;
