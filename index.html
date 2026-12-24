@@ -781,6 +781,7 @@
       </div>
       
       <button onclick="doLogin()" class="btn-primary" style="width:100%; border:none; cursor:pointer;" id="login-btn">Seeni →</button>
+      <button type="button" onclick="doForgotPassword()" id="forgot-btn" style="display:block; margin:14px auto 0; background:none; border:none; color:var(--green); font-family:inherit; font-size:0.88rem; font-weight:600; text-decoration:underline; cursor:pointer;">Jecha darbii dagatte?</button>
     </div>
 
     <!-- Message area -->
@@ -1038,7 +1039,10 @@
       if (error) {
         showAuthMessage('❌ ' + error.message, true);
       } else {
-        showAuthMessage("✅ Galmaa'uu milkaa'eera! Amma seeni.", false);
+        // With "Confirm email" on, Supabase returns no session until the email is confirmed.
+        showAuthMessage(data.session
+          ? "✅ Galmaa'uu milkaa'eera! Amma seeni."
+          : "✅ Galmaa'uu milkaa'eera! Email kee ilaali (Spam keessas), liinkii mirkaneessaa tuqi, achii seeni.", false);
         document.getElementById('reg-name').value = '';
         document.getElementById('reg-email').value = '';
         document.getElementById('reg-password').value = '';
@@ -1048,6 +1052,39 @@
     }
 
     btn.textContent = "Galmaa'i →";
+    btn.disabled = false;
+  }
+
+  // Forgotten password: Supabase emails a link that opens /jecha-darbii.html,
+  // where the student sets a new password.
+  async function doForgotPassword() {
+    const email = document.getElementById('login-email').value.trim();
+    const btn = document.getElementById('forgot-btn');
+    if (!email) {
+      showAuthMessage("⚠️ Email kee armaan olitti galchi, achii \"Jecha darbii dagatte?\" irra deebi'ii tuqi.", true);
+      document.getElementById('login-email').focus();
+      return;
+    }
+    if (!supabaseClient) {
+      showAuthMessage('⚠️ Eegaa — booda yaali.', true);
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + '/jecha-darbii.html'
+      });
+      if (error && error.status === 429) {
+        showAuthMessage("⏳ Yeroo gabaabaa keessatti yaalii baay'ee. Daqiiqaa muraasa booda irra deebi'ii yaali.", true);
+      } else if (error) {
+        showAuthMessage('❌ ' + error.message, true);
+      } else {
+        // Same answer whether or not the email has an account, so nobody can use this to look up accounts.
+        showAuthMessage("📧 Email kun koontii qabaate, liinkiin jecha darbii haaressuu itti ergameera. Email kee ilaali (Spam keessas).", false);
+      }
+    } catch (err) {
+      showAuthMessage('❌ Dogoggora uumame. Booda yaali.', true);
+    }
     btn.disabled = false;
   }
 
@@ -1076,7 +1113,9 @@
       });
 
       if (error) {
-        showAuthMessage('❌ ' + error.message, true);
+        showAuthMessage(error.code === 'email_not_confirmed'
+          ? "📧 Email kee ammallee hin mirkanoofne. Email kee ilaali (Spam keessas), liinkii mirkaneessaa tuqi, achii irra deebi'ii seeni."
+          : '❌ ' + error.message, true);
       } else {
         showAuthMessage('✅ Ana dhufu! Kakuu Oromoo seentanii jirtu.', false);
         if (data.session) localStorage.setItem('kakuu_token', data.session.access_token);
@@ -1103,6 +1142,13 @@
   if (new URLSearchParams(location.search).get('next') === 'admin') {
     switchAuthTab('login');
     showAuthMessage('🔐 Fuula Admin banuuf dura seeni.', false);
+    document.getElementById('enroll').scrollIntoView();
+  }
+
+  // Sent here after setting a new password: open the login form.
+  if (new URLSearchParams(location.search).get('seeni') === '1') {
+    switchAuthTab('login');
+    showAuthMessage("✅ Jecha darbii haaraa kee fayyadamuun seeni.", false);
     document.getElementById('enroll').scrollIntoView();
   }
 </script>
