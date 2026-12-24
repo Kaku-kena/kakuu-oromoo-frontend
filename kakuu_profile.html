@@ -151,10 +151,10 @@ const sdkScript = document.createElement('script');
 sdkScript.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 document.head.appendChild(sdkScript);
 
-let supabase, currentUser;
+let sb, currentUser;
 
 sdkScript.onload = async () => {
-  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const userJson = localStorage.getItem('kakuu_user');
   if (!userJson) { window.location.href = 'index.html'; return; }
 
@@ -168,7 +168,7 @@ sdkScript.onload = async () => {
   document.getElementById('profile-avatar-big').textContent = initial;
   document.getElementById('profile-name-display').textContent = name;
   document.getElementById('profile-email-display').textContent = currentUser.email || '';
-  document.getElementById('edit-name').value = name;
+  document.getElementById('edit-name').value = currentUser.name || '';
   document.getElementById('edit-email').value = currentUser.email || '';
 
   // Load saved country
@@ -191,7 +191,7 @@ async function saveProfile() {
   }
 
   try {
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await sb.auth.updateUser({
       data: { full_name: name }
     });
 

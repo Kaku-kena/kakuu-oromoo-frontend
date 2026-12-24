@@ -899,6 +899,19 @@ setLang(currentLang);
     const avatar = document.getElementById('sidebar-avatar');
     if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase();
 
+    // No name saved for this account (only the email is known): invite the student to add one.
+    if (!user.name) {
+      const h1 = document.getElementById('greeting-text');
+      if (h1 && !document.getElementById('add-name-link')) {
+        const a = document.createElement('a');
+        a.id = 'add-name-link';
+        a.href = 'kakuu_profile.html';
+        a.textContent = '✏️ Maqaa kee galchi →';
+        a.style.cssText = 'display:inline-block;margin-top:8px;font-size:0.9rem;font-weight:600;color:var(--green,#1a6b3c);text-decoration:underline;';
+        h1.insertAdjacentElement('afterend', a);
+      }
+    }
+
   } catch (e) {
     console.error('Error loading user:', e);
     window.location.href = 'index.html';

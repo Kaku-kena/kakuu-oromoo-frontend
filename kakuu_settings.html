@@ -153,10 +153,10 @@ const sdkScript = document.createElement('script');
 sdkScript.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 document.head.appendChild(sdkScript);
 
-let supabase;
+let sb;
 
 sdkScript.onload = () => {
-  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const userJson = localStorage.getItem('kakuu_user');
   if (!userJson) { window.location.href = 'index.html'; return; }
   const user = JSON.parse(userJson);
@@ -211,7 +211,7 @@ async function changePassword() {
   if (!pw || pw.length < 8) { showMsg('pw-message','⚠️ Jecha-darbii xiqqa 8 character!', true); return; }
   if (pw !== confirm) { showMsg('pw-message','⚠️ Jecha-darbii lameenuu wal-hin-fakkaatu!', true); return; }
 
-  const { error } = await supabase.auth.updateUser({ password: pw });
+  const { error } = await sb.auth.updateUser({ password: pw });
   if (error) { showMsg('pw-message','❌ ' + error.message, true); return; }
 
   showMsg('pw-message','✅ Jecha-darbii haaromfame!', false);
