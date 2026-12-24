@@ -24,6 +24,13 @@ const LESSONS = [
     start: 'data-lesson="0">', end: '<!-- Lesson 2', lesson: T => T.om.lessons[0],
   },
   {
+    slug: 'lakkoofsa-0-100', accent: '#c0892a', icon: '🔢',
+    subject: 'Herrega fi Saayinsii', subjectEn: 'Math & Science',
+    title: 'Lakkoofsa Afaan Oromoo 0 hanga 100', titleEn: 'Numbers 0 to 100 in Afaan Oromoo',
+    desc: "Lakkoofsa 0 hanga 100 Afaan Oromootiin qubee sirriin barreessuu baradhu: kudha tokko, digdamii tokko, dhibba. Gabatee guutuu fi quiz bilisaa.",
+    build: () => numbersLesson(),
+  },
+  {
     slug: 'sirna-gadaa', file: 'kakuu_seenaa.html', accent: '#7b3fa0', icon: '🏺',
     subject: 'Seenaa fi Aadaa', subjectEn: 'History & Culture',
     title: 'Sirna Gadaa: Dimokraasii Oromoo', titleEn: 'The Gadaa System: Oromo Democracy',
@@ -41,7 +48,102 @@ const LESSONS = [
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Numbers 0–100 in Afaan Oromoo (standard Qubee spelling).
+const UNITS = ['zeeroo', 'tokko', 'lama', 'sadii', 'afur', 'shan', "ja'a", 'torba', 'saddeet', 'sagal'];
+const TENS = ['', 'kudhan', 'digdama', 'soddoma', 'afurtama', 'shantama', 'jaatama', 'torbaatama', 'saddeettama', 'sagaltama'];
+// Form of the tens word used before a unit: kudha tokko (11), digdamii tokko (21) ...
+const TENS_JOIN = ['', 'kudha', 'digdamii', 'soddomii', 'afurtamii', 'shantamii', 'jaatamii', 'torbaatamii', 'saddeettamii', 'sagaltamii'];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function numWord(n) {
+  if (n === 100) return 'dhibba';
+  if (n < 10) return UNITS[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  return u === 0 ? TENS[t] : `${TENS_JOIN[t]} ${UNITS[u]}`;
+}
+
+function numbersLesson() {
+  const cell = n => `<div class="num"><b>${n}</b><span>${esc(cap(numWord(n)))}</span></div>`;
+  const grid = ns => `<div class="num-grid">${ns.map(cell).join('')}</div>`;
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const rows = range(0, 9).map(t => {
+    const ns = t === 0 ? range(0, 10) : range(t * 10 + 1, t * 10 + 10);
+    const label = t === 0 ? '0 – 10' : `${t * 10 + 1} – ${t * 10 + 10}`;
+    return `<h3 class="num-h">${label}</h3>${grid(ns)}`;
+  }).join('\n    ');
+
+  const body = `<h2>🎯 Kaayyoo Barnoota</h2>
+    <p>Barnoota kana xumurtee booda:</p>
+    <ul>
+      <li>Lakkoofsa 0 hanga 100 Afaan Oromootiin qubee sirriin ni barreessita.</li>
+      <li>Seera lakkoofsi 11–19 fi 21–99 ittiin ijaaramu ni ibsita.</li>
+      <li>Lakkoofsa jechaan barreeffame gara dijiitiitti (fakkeenyaaf 47) ni jijjiirta.</li>
+    </ul>
+
+    <h2>Seensa</h2>
+    <p>Gabaa Adaamaa keessatti Caaltuun buna kiiloo <span class="key-word">digdamii shan</span> (25) bitte, Gammachuun immoo qamadii kiiloo <span class="key-word">soddomii sadii</span> (33) gurgure. Gatii, umrii, guyyaa fi baay'ina horii lakkaa'uuf lakkoofsa Afaan Oromootiin sirriitti beekuu fi barreessuu qabna.</p>
+
+    <h2>1. Lakkoofsa Bu'uuraa: 0 – 10</h2>
+    <p>Lakkoofsonni kunneen bu'uura lakkoofsa hundaa ti. Isaan kana yaadachuun lakkoofsa 100 hanga ga'utti ijaaruu si dandeessisa.</p>
+    ${grid(range(0, 10))}
+    <p><small>Hub.: 0 "zeeroo" jedhama; bakka tokko tokkotti "duwwaa" jedhamees ni beekama. Ja'a (6) keessatti hudhaan (') ni barreeffama.</small></p>
+
+    <h2>2. Seera 11 – 19: <span class="key-word">kudha</span> + lakkoofsa</h2>
+    <p>Lakkoofsa 11 hanga 19 barreessuuf <strong>kudhan</strong> (10) gara <strong>kudha</strong>tti gabaabbata, achii lakkoofsa bu'uuraa itti aansina.</p>
+    <div class="example-box">
+      <div class="ex-label">💡 Fakkeenya</div>
+      <p><strong>11</strong> = Kudha tokko &nbsp;|&nbsp; <strong>15</strong> = Kudha shan &nbsp;|&nbsp; <strong>19</strong> = Kudha sagal</p>
+    </div>
+
+    <h2>3. Kurnoota: 10, 20, 30 … 90</h2>
+    ${grid([10, 20, 30, 40, 50, 60, 70, 80, 90])}
+    <p>Hubadhu: 30 irraa eegalee kurnoonni dhumni isaanii <strong>-tama</strong> ykn <strong>-ma</strong> dha: afur<strong>tama</strong>, shan<strong>tama</strong>, jaa<strong>tama</strong>, torbaa<strong>tama</strong>, saddeet<strong>tama</strong>, sagal<strong>tama</strong>.</p>
+
+    <h2>4. Seera 21 – 99: kurnoota + <span class="key-word">-ii</span> + lakkoofsa</h2>
+    <p>Kurnoota booda lakkoofsa bu'uuraa yoo daballe, dhuma jecha kurnootaa <strong>-a</strong> gara <strong>-ii</strong>tti jijjiirra.</p>
+    <div class="example-box">
+      <div class="ex-label">💡 Fakkeenya</div>
+      <p>
+        digdam<strong>a</strong> → digdam<strong>ii</strong> tokko = <strong>21</strong><br/>
+        soddom<strong>a</strong> → soddom<strong>ii</strong> torba = <strong>37</strong><br/>
+        shantam<strong>a</strong> → shantam<strong>ii</strong> lama = <strong>52</strong><br/>
+        sagaltam<strong>a</strong> → sagaltam<strong>ii</strong> sagal = <strong>99</strong>
+      </p>
+    </div>
+
+    <h2>5. Dhibba: 100</h2>
+    <p>Lakkoofsi 100 <span class="key-word">Dhibba</span> jedhama. Dhibbaan booda <strong>kuma</strong> (1000) dhufa.</p>
+
+    <h2>📋 Gabatee Guutuu: 0 – 100</h2>
+    ${rows}
+
+    <h2>📝 Cuunfaa</h2>
+    <ul>
+      <li>0–10: lakkoofsa bu'uuraa yaadadhu (zeeroo, tokko, lama … kudhan).</li>
+      <li>11–19: <strong>kudha</strong> + lakkoofsa (kudha afur = 14).</li>
+      <li>21–99: kurnoota <strong>-ii</strong> + lakkoofsa (afurtamii torba = 47).</li>
+      <li>100: <strong>dhibba</strong>.</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-label">🤔 Xinxala</div>
+      <p>Umriin kee, umriin maatii keetii fi lakkoofsi guyyaa har'aa Afaan Oromootiin akkamitti barreeffama? Barreessiitii hiriyaa keetiin mirkaneessisi.</p>
+    </div>`;
+
+  const questions = [
+    { q: 'Lakkoofsi 14 qubee sirriin akkamitti barreeffama?', o: ['Kudhan afur', 'Kudha afur', 'Kudhaa afur', 'Afur kudhan'], a: 1, e: '11–19 keessatti kudhan gara "kudha"tti gabaabbata: kudha afur = 14.' },
+    { q: '"Soddomii torba" lakkoofsa meeqa?', o: ['27', '73', '37', '47'], a: 2, e: 'Soddoma = 30, torba = 7, kanaafuu 30 + 7 = 37.' },
+    { q: 'Lakkoofsi 60 Afaan Oromootiin maal jedhama?', o: ['Jaatama', 'Shantama', 'Torbaatama', "Ja'a"], a: 0, e: '60 = jaatama. Ja\'a immoo 6 dha.' },
+    { q: 'Isaan kana keessaa kamtu qubee sirriin barreeffame?', o: ['Digdama tokko', 'Digdamii tokko', 'Digdam tokko', 'Digdamii-tokko'], a: 1, e: 'Kurnoota booda lakkoofsi yoo dhufu -a gara -ii jijjiirama: digdamii tokko = 21.' },
+    { q: '"Saddeettamii shan" lakkoofsa meeqa?', o: ['58', '85', '80', '95'], a: 1, e: 'Saddeettama = 80, shan = 5, kanaafuu 85.' },
+    { q: 'Lakkoofsi 100 maal jedhama?', o: ['Kuma', 'Sagaltama', 'Dhibba', 'Kudhan'], a: 2, e: 'Dhibba = 100. Kuma immoo 1000 dha.' },
+    { q: 'Cimaa: Afurtamii sadii (43) + kudha lama (12) = ?', o: ['Shantamii shan', 'Shantama', 'Jaatamii shan', 'Shantamii sadii'], a: 0, e: '43 + 12 = 55 = shantamii shan.' },
+  ];
+  return { body, questions };
+}
+
 function extract(l) {
+  if (l.build) return l.build();
   const src = fs.readFileSync(path.join(ROOT, l.file), 'utf8');
   const a = src.indexOf(l.start);
   const b = src.indexOf(l.end, a);
@@ -114,6 +216,11 @@ const CSS = `
     .more a{display:block;background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);text-decoration:none;color:var(--dark);border-top:4px solid var(--c);}
     .more small{display:block;color:var(--muted);font-size:0.75rem;}
     .more strong{font-family:'Playfair Display',serif;}
+    .lesson-body h3.num-h{font-size:0.85rem;color:var(--muted);margin:16px 0 8px;font-weight:600;}
+    .num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0 14px;}
+    .num{background:color-mix(in srgb,var(--accent) 6%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:10px;padding:8px 10px;}
+    .num b{display:block;font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent);}
+    .num span{font-size:0.88rem;color:var(--dark);}
     footer{text-align:center;font-size:0.8rem;color:var(--muted);padding:20px;}`;
 
 function header(accent) {
@@ -224,7 +331,7 @@ ${header()}
 
   <section class="card cta">
     <h2>Barnoota Kana Itti Fufi</h2>
-    <p>Kun ramaddii jalqabaa ${esc(l.subject)} ti. Ramaddiiwan hafan, quiz fi guddina kee hordofuuf bilisaan galmaa'i.</p>
+    <p>${l.build ? `Kun barnoota bilisaa ${esc(l.subject)} keessaa tokko.` : `Kun ramaddii jalqabaa ${esc(l.subject)} ti.`} Ramaddiiwan hafan, quiz fi guddina kee hordofuuf bilisaan galmaa'i.</p>
     <a class="btn" href="/#enroll">Bilisaan Galmaa'i →</a>
   </section>
 
@@ -243,7 +350,7 @@ ${FOOTER}
 
 function hubPage() {
   const url = `${SITE}/barnoota/`;
-  const desc = 'Barnoota bilisaa Afaan Oromootiin: Qubee, Herrega, Sirna Gadaa fi Qonnaa Ammayyaa. Ramaddii jalqabaa kutaa hundaa galmee malee dubbisi.';
+  const desc = 'Barnoota bilisaa Afaan Oromootiin: Qubee, Herrega, Lakkoofsa 0–100, Sirna Gadaa fi Qonnaa Ammayyaa. Ramaddii jalqabaa kutaa hundaa galmee malee dubbisi.';
   const cards = LESSONS.map(l =>
     `<a href="/barnoota/${l.slug}.html" style="--c:${l.accent}"><small>${l.icon} ${esc(l.subject)} · ${esc(l.subjectEn)}</small><strong>${esc(l.title)}</strong><br><span style="font-size:0.85rem;color:var(--mid)">${esc(l.desc)}</span></a>`
   ).join('\n    ');
