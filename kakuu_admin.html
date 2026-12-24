@@ -612,14 +612,14 @@ async function loadContributors() {
   const tbody = document.getElementById('contributors-tbody');
   tbody.innerHTML = data.map(author => `
     <tr>
-      <td><strong>${author.name}</strong><br/><span style="font-size:0.75rem;color:var(--muted)">${author.created_at?.split('T')[0]}</span></td>
-      <td>${author.country || '—'}</td>
-      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${author.bio || ''}">${author.bio?.substring(0,60) || '—'}...</td>
+      <td><strong>${esc(author.name)}</strong><br/><span style="font-size:0.75rem;color:var(--muted)">${esc(author.created_at?.split('T')[0])}</span></td>
+      <td>${esc(author.country || '—')}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(author.bio || '')}">${esc(author.bio?.substring(0,60) || '—')}...</td>
       <td><span class="status ${author.is_approved ? 'approved' : 'pending'}">${author.is_approved ? '✅ Approved' : '⏳ Eegaa'}</span></td>
       <td>
         <div class="actions">
-          ${!author.is_approved ? `<button class="btn-approve" onclick="approveContributor('${author.id}')">✅ Approve</button>` : ''}
-          ${author.is_approved ? `<button class="btn-reject" onclick="rejectContributor('${author.id}')">❌ Kaasi</button>` : `<button class="btn-reject" onclick="rejectContributor('${author.id}')">❌ Reject</button>`}
+          ${!author.is_approved ? `<button class="btn-approve" onclick="approveContributor('${esc(author.id)}')">✅ Approve</button>` : ''}
+          <button class="btn-reject" onclick="rejectContributor('${esc(author.id)}')">${author.is_approved ? '❌ Kaasi' : '❌ Reject'}</button>
         </div>
       </td>
     </tr>
@@ -642,6 +642,7 @@ async function rejectContributor(id) {
 }
 
 // ── LESSONS ──
+let tableLessons = [];
 async function loadLessons() {
   if (!supabaseClient) return;
   document.getElementById('lessons-loading').style.display = 'block';
@@ -662,21 +663,22 @@ async function loadLessons() {
 
   document.getElementById('lessons-table').style.display = 'table';
   const tbody = document.getElementById('lessons-tbody');
-  tbody.innerHTML = data.map(lesson => `
+  tableLessons = data;
+  tbody.innerHTML = data.map((lesson, i) => `
     <tr>
       <td>
-        <strong>${lesson.title}</strong><br/>
-        <span style="font-size:0.75rem;color:var(--muted)">${lesson.authors?.name || 'Unknown'}</span>
+        <strong>${esc(lesson.title)}</strong><br/>
+        <span style="font-size:0.75rem;color:var(--muted)">${esc(lesson.authors?.name || 'Unknown')}</span>
       </td>
-      <td>${subjectLabel(lesson.subject)}</td>
-      <td>${lesson.level || 'jalqabaa'}</td>
-      <td>${lesson.publish_date ? fmtDate(lesson.publish_date) : '<span style="color:var(--muted)">—</span>'}</td>
-      <td><span class="status ${lesson.status}">${statusLabel(lesson.status)}</span></td>
+      <td>${esc(subjectLabel(lesson.subject))}</td>
+      <td>${esc(lesson.level || 'jalqabaa')}</td>
+      <td>${lesson.publish_date ? esc(fmtDate(lesson.publish_date)) : '<span style="color:var(--muted)">—</span>'}</td>
+      <td><span class="status ${esc(lesson.status)}">${esc(statusLabel(lesson.status))}</span></td>
       <td>
         <div class="actions">
-          <button class="btn-view" onclick="viewLesson(${JSON.stringify(lesson).replace(/"/g, '&quot;')})">👁 Ilaali</button>
-          ${lesson.status !== 'approved' ? `<button class="btn-approve" onclick="approveLesson('${lesson.id}')">✅</button>` : ''}
-          ${lesson.status !== 'rejected' ? `<button class="btn-reject" onclick="rejectLesson('${lesson.id}')">❌</button>` : ''}
+          <button class="btn-view" onclick="viewLesson(tableLessons[${i}])">👁 Ilaali</button>
+          ${lesson.status !== 'approved' ? `<button class="btn-approve" onclick="approveLesson('${esc(lesson.id)}')">✅</button>` : ''}
+          ${lesson.status !== 'rejected' ? `<button class="btn-reject" onclick="rejectLesson('${esc(lesson.id)}')">❌</button>` : ''}
         </div>
       </td>
     </tr>
@@ -764,7 +766,7 @@ async function loadCalendar() {
 
 function lessonChip(l){
   const i = calLessons.indexOf(l);
-  return `<div class="cal-lesson ${l.status}" title="${esc(l.title)} — ${esc(l.authors?.name || '')}" onclick="viewLesson(calLessons[${i}])">${subjectLabel(l.subject).split(' ')[0]} ${esc(l.title)}</div>`;
+  return `<div class="cal-lesson ${esc(l.status)}" title="${esc(l.title)} — ${esc(l.authors?.name || '')}" onclick="viewLesson(calLessons[${i}])">${subjectLabel(l.subject).split(' ')[0]} ${esc(l.title)}</div>`;
 }
 
 function renderCalendar(dated, undated) {

@@ -319,6 +319,8 @@ function startQuiz() {
   renderQ();
 }
 
+// Escape text from the database before it goes into HTML.
+function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderQ() {
   const q = quizQuestions[currentQ];
   const isLast = currentQ === quizQuestions.length - 1;
@@ -335,12 +337,12 @@ function renderQ() {
   document.getElementById('quiz-content').innerHTML = `
     <div class="q-card">
       <div class="q-num">Gaaffii ${currentQ + 1} / ${quizQuestions.length} &nbsp;·&nbsp; ⭐ ${score}</div>
-      <div class="q-text">${q.question}</div>
+      <div class="q-text">${esc(q.question)}</div>
       <div class="options">
         ${opts.map((o, i) => `
           <button class="opt-btn" id="opt-${o.key}" onclick="answer('${o.key}')">
             <div class="opt-letter">${['A','B','C','D'][i]}</div>
-            <span>${o.text}</span>
+            <span>${esc(o.text)}</span>
           </button>`).join('')}
       </div>
       <div id="feedback"></div>
@@ -370,8 +372,8 @@ function answer(key) {
   const optTexts = { a: q.option_a, b: q.option_b, c: q.option_c, d: q.option_d };
   document.getElementById('feedback').innerHTML = `
     <div class="feedback ${ok ? 'ok' : 'err'}">
-      ${ok ? '✅ Sirrii dha! 🎉' : '❌ Dogoggoraa! Deebiin sirrii: <strong>' + optTexts[q.correct_answer] + '</strong>'}
-      ${q.explanation ? '<br/><small>' + q.explanation + '</small>' : ''}
+      ${ok ? '✅ Sirrii dha! 🎉' : '❌ Dogoggoraa! Deebiin sirrii: <strong>' + esc(optTexts[q.correct_answer]) + '</strong>'}
+      ${q.explanation ? '<br/><small>' + esc(q.explanation) + '</small>' : ''}
     </div>`;
   document.getElementById('btn-next').style.display = 'block';
 }

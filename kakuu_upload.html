@@ -431,6 +431,8 @@ async function checkApprovalStatus() {
   }
 }
 
+// Escape text from the database before it goes into HTML.
+function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 async function loadMyLessons() {
   if (!supabaseClient || !authorData) {
     document.getElementById('my-lessons-list').innerHTML = '<p style="font-size:0.85rem;color:var(--muted);">Lessons hin jiru.</p>';
@@ -450,9 +452,9 @@ async function loadMyLessons() {
 
   document.getElementById('my-lessons-list').innerHTML = data.map(lesson => `
     <div class="lesson-item">
-      <div class="lesson-item-title">${lesson.title}</div>
+      <div class="lesson-item-title">${esc(lesson.title)}</div>
       ${lesson.publish_date ? `<div class="lesson-item-status" style="color:var(--muted)">📅 ${formatDate(lesson.publish_date)}</div>` : ''}
-      <div class="lesson-item-status ${lesson.status}">
+      <div class="lesson-item-status ${esc(lesson.status)}">
         ${lesson.status === 'pending' ? '⏳ Approve eegaa' : lesson.status === 'approved' ? '✅ Live!' : '❌ Rejected'}
       </div>
     </div>

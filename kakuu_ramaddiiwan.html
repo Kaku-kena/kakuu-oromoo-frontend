@@ -157,6 +157,8 @@ sdkScript.onload = async () => {
 // Today's date in Ethiopia (EAT, UTC+3) as YYYY-MM-DD — lessons go live at midnight EAT.
 function todayEAT(){ return new Date(Date.now() + 3*60*60*1000).toISOString().slice(0,10); }
 
+// Escape text from the database before it goes into HTML.
+function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderLessons(lessons) {
   const search = document.getElementById('search-input').value.toLowerCase();
   const filtered = lessons.filter(l => {
@@ -173,11 +175,11 @@ function renderLessons(lessons) {
 
   document.getElementById('lessons-empty').style.display = 'none';
   document.getElementById('lessons-grid').innerHTML = filtered.map(lesson => `
-    <div class="lesson-card" style="--accent:${subjectColors[lesson.subject] || 'var(--green)'}" onclick="window.location.href='kakuu_lesson.html?id=${lesson.id}'">
+    <div class="lesson-card" style="--accent:${subjectColors[lesson.subject] || 'var(--green)'}" onclick="window.location.href='kakuu_lesson.html?id=${encodeURIComponent(lesson.id)}'">
       <div class="lesson-icon">${subjectIcons[lesson.subject] || '📚'}</div>
-      <div class="lesson-title">${lesson.title}</div>
-      <div class="lesson-meta">✍️ ${lesson.authors?.name || 'Kakuu Oromoo'} &nbsp;·&nbsp; ⏱ ${lesson.duration_minutes || 30} daqiiqaa &nbsp;·&nbsp; 📊 ${lesson.level || 'Jalqabaa'}</div>
-      <div class="lesson-subject">${subjectLabels[lesson.subject] || lesson.subject}</div>
+      <div class="lesson-title">${esc(lesson.title)}</div>
+      <div class="lesson-meta">✍️ ${esc(lesson.authors?.name || 'Kakuu Oromoo')} &nbsp;·&nbsp; ⏱ ${esc(lesson.duration_minutes || 30)} daqiiqaa &nbsp;·&nbsp; 📊 ${esc(lesson.level || 'Jalqabaa')}</div>
+      <div class="lesson-subject">${esc(subjectLabels[lesson.subject] || lesson.subject)}</div>
     </div>
   `).join('');
 }
