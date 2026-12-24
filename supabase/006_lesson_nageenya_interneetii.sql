@@ -132,7 +132,7 @@ Once something is posted it is hard to remove completely. Before posting, ask: "
 💭 REFLECTION
 Have you or your family ever received a suspicious message? Which of these signs did it have?$$,
     'dandeettii',
-    'Jalqabaa',
+    'jalqabaa',
     30,
     'approved'
   where not exists (select 1 from public.lessons where title = 'Nageenya Interneetii')
