@@ -184,6 +184,7 @@
       <button class="tab-btn active" onclick="switchTab('contributors')" id="tab-contributors">👥 Contributors</button>
       <button class="tab-btn" onclick="switchTab('lessons')" id="tab-lessons">📚 Lessons</button>
       <button class="tab-btn" onclick="switchTab('calendar')" id="tab-calendar">📅 Calendar</button>
+      <button class="tab-btn" onclick="switchTab('comments')" id="tab-comments">💬 Yaada <span class="badge" id="comments-badge" style="display:none">0</span></button>
       <button class="tab-btn" onclick="switchTab('users')" id="tab-users">👤 Users</button>
       <button class="tab-btn" onclick="switchTab('metrics')" id="tab-metrics">📈 Lakkoofsa</button>
       <button class="tab-btn" onclick="switchTab('live')" id="tab-live">🎥 Live</button>
@@ -304,6 +305,37 @@
       </div>
     </div>
 
+    <!-- Comments Tab (supabase/007_lesson_comments.sql) -->
+    <div class="tab-content" id="content-comments">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <label style="font-size:.85rem;color:var(--muted)">Agarsiisi:
+          <select id="comments-filter" onchange="loadComments()" style="font-family:inherit;padding:6px 10px;border-radius:8px;border:1.5px solid #ddd">
+            <option value="pending">⏳ Kan eegan</option>
+            <option value="approved">✅ Kan approve ta'an</option>
+            <option value="rejected">❌ Kan reject ta'an</option>
+            <option value="all">Hunda</option>
+          </select>
+        </label>
+      </div>
+      <div class="loading" id="comments-loading">⏳ Loading...</div>
+      <div class="empty" id="comments-empty" style="display:none">
+        <div class="empty-icon">💬</div>
+        <p>Yaadni asitti hin jiru.</p>
+      </div>
+      <table class="data-table" id="comments-table" style="display:none">
+        <thead>
+          <tr>
+            <th>Yaada</th>
+            <th>Barnoota</th>
+            <th>Barreessaa</th>
+            <th>Haala</th>
+            <th>Tarkaanfii</th>
+          </tr>
+        </thead>
+        <tbody id="comments-tbody"></tbody>
+      </table>
+    </div>
+
     <!-- Live Classes Tab (supabase/005_live_classes.sql) — shown publicly at /live -->
     <div class="tab-content" id="content-live">
       <form class="live-form" id="live-form" onsubmit="saveLiveClass(event)">
@@ -406,6 +438,7 @@ sdkScript.onload = async () => {
 
   await loadStats();
   await loadContributors();
+  updateCommentsBadge().catch(() => {});
 };
 
 // ── WRITES ──
@@ -430,6 +463,86 @@ function switchTab(tab) {
   if (tab === 'calendar') loadCalendar();
   if (tab === 'metrics') loadMetrics();
   if (tab === 'live') loadLiveClasses();
+  if (tab === 'comments') loadComments();
+}
+
+// ── Comments (supabase/007_lesson_comments.sql) ──
+const COMMENT_PAGES = {
+  afaan:      ['📝 Afaan Qubee', 'kakuu_afaan_qubee.html'],
+  herrega:    ['🔢 Herrega', 'kakuu_herrega.html'],
+  seenaa:     ['🏺 Seenaa', 'kakuu_seenaa.html'],
+  dandeettii: ['🛠️ Dandeettii', 'kakuu_dandeettii.html']
+};
+function commentLesson(key, titles) {
+  const [kind, rest] = [key.split(':')[0], key.slice(key.indexOf(':') + 1)];
+  if (kind === 'db') {
+    return `<a href="kakuu_lesson.html?id=${encodeURIComponent(rest)}" target="_blank">${esc(titles[rest] || 'Barnoota')}</a>`;
+  }
+  const page = COMMENT_PAGES[kind];
+  if (!page) return esc(key);
+  return `<a href="${page[1]}?l=${encodeURIComponent(rest)}" target="_blank">${page[0]} · ${esc(rest)}</a>`;
+}
+async function updateCommentsBadge() {
+  if (!supabaseClient) return;
+  const { count } = await supabaseClient.from('lesson_comments')
+    .select('id', { count: 'exact', head: true }).eq('status', 'pending');
+  const b = document.getElementById('comments-badge');
+  if (!b) return;
+  b.textContent = count || 0;
+  b.style.display = count ? '' : 'none';
+}
+async function loadComments() {
+  if (!supabaseClient) return;
+  const $c = id => document.getElementById(id);
+  $c('comments-loading').style.display = 'block'; $c('comments-table').style.display = 'none'; $c('comments-empty').style.display = 'none';
+  const filter = $c('comments-filter').value;
+  let q = supabaseClient.from('lesson_comments')
+    .select('id, lesson_key, author_name, body, status, created_at')
+    .order('created_at', { ascending: filter === 'pending' })
+    .limit(200);
+  if (filter !== 'all') q = q.eq('status', filter);
+  const { data, error } = await q;
+  $c('comments-loading').style.display = 'none';
+  updateCommentsBadge();
+  if (error) { $c('comments-empty').style.display = 'block'; $c('comments-empty').querySelector('p').textContent = '❌ ' + error.message; return; }
+  if (!data || !data.length) { $c('comments-empty').style.display = 'block'; $c('comments-empty').querySelector('p').textContent = 'Yaadni asitti hin jiru.'; return; }
+
+  const ids = [...new Set(data.filter(c => c.lesson_key.startsWith('db:')).map(c => c.lesson_key.slice(3)))];
+  const titles = {};
+  if (ids.length) {
+    const { data: ls } = await supabaseClient.from('lessons').select('id, title').in('id', ids);
+    (ls || []).forEach(l => { titles[l.id] = l.title; });
+  }
+  const STATUS = { pending: ['pending', '⏳ Eegaa'], approved: ['approved', '✅ Approved'], rejected: ['rejected', '❌ Rejected'] };
+  $c('comments-table').style.display = 'table';
+  $c('comments-tbody').innerHTML = data.map(c => `
+    <tr>
+      <td style="max-width:340px;white-space:pre-wrap;word-wrap:break-word">${esc(c.body)}</td>
+      <td>${commentLesson(c.lesson_key, titles)}</td>
+      <td><strong>${esc(c.author_name)}</strong><br/><span style="font-size:0.75rem;color:var(--muted)">${esc(c.created_at.slice(0, 10))}</span></td>
+      <td><span class="status ${STATUS[c.status][0]}">${STATUS[c.status][1]}</span></td>
+      <td>
+        <div class="actions">
+          ${c.status !== 'approved' ? `<button class="btn-approve" onclick="setCommentStatus(${c.id}, 'approved')">✅ Approve</button>` : ''}
+          ${c.status !== 'rejected' ? `<button class="btn-reject" onclick="setCommentStatus(${c.id}, 'rejected')">🚫 ${c.status === 'approved' ? 'Dhoksi' : 'Reject'}</button>` : ''}
+          <button class="btn-reject" onclick="deleteComment(${c.id})">🗑️ Haqi</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+async function setCommentStatus(id, status) {
+  if (!supabaseClient) return;
+  const error = await adminWrite(supabaseClient.from('lesson_comments').update({ status }).eq('id', id));
+  if (error) { alert('❌ Rakkoo: ' + error); return; }
+  await loadComments();
+}
+async function deleteComment(id) {
+  if (!supabaseClient) return;
+  if (!confirm('Yaada kana guutummaatti haquu barbaadda? Deebi\'ee hin argamu.')) return;
+  const error = await adminWrite(supabaseClient.from('lesson_comments').delete().eq('id', id));
+  if (error) { alert('❌ Rakkoo: ' + error); return; }
+  await loadComments();
 }
 
 // ── Live classes (supabase/005_live_classes.sql) ──

@@ -126,6 +126,7 @@
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/kakuu-track.js"></script>
+  <script defer src="/kakuu-comments.js"></script>
 </head>
 <body>
 
@@ -437,6 +438,7 @@
             <button class="btn-back" onclick="window.location.href='kakuu_dashboard.html'">← Dashboard</button>
             <button class="btn-quiz" onclick="startQuiz()" id="btn-quiz-lbl">🧠 Quiz Jalqabi →</button>
           </div>
+          <div id="kakuu-comments"></div>
         </div>
 
         <!-- QUIZ SECTION -->
@@ -703,6 +705,7 @@ function setLang(lang){
 // ══ LESSONS ══
 function showLesson(i){
   currentLesson = i;
+  window.KAKUU_LESSON_KEY='herrega:'+(i+1);window.kakuuComments&&kakuuComments.show(window.KAKUU_LESSON_KEY);
   document.querySelectorAll('.lesson-pane').forEach(p => { p.style.display = Number(p.dataset.lesson)===i ? '' : 'none'; });
   document.querySelectorAll('.ll-item[data-go]').forEach(it => it.classList.toggle('active', Number(it.dataset.go)===i));
   $('quiz-section').classList.remove('active');

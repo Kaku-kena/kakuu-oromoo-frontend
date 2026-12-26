@@ -93,6 +93,7 @@
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/kakuu-track.js"></script>
+  <script defer src="/kakuu-comments.js"></script>
 </head>
 <body>
 
@@ -154,6 +155,7 @@
               <button class="btn-back" onclick="window.location.href='kakuu_dashboard.html'">← Dashboard</button>
               <button class="btn-quiz" onclick="startQuiz()" id="btn-quiz-lbl">🧠 Quiz Jalqabi →</button>
             </div>
+            <div id="kakuu-comments"></div>
           </div>
 
           <!-- Quiz section -->
@@ -303,6 +305,8 @@ async function loadLesson(supabase, id) {
   // Show lesson
   document.getElementById('loading-screen').style.display = 'none';
   document.getElementById('lesson-main').style.display = 'block';
+  window.KAKUU_LESSON_KEY = 'db:' + lessonId;
+  window.kakuuComments && kakuuComments.show(window.KAKUU_LESSON_KEY);
 }
 
 function showError() {
